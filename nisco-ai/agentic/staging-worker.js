@@ -67,7 +67,8 @@ export default {
         note:"Specialist agents completed sequential analysis and draft work only. No external actions or production deployment were executed.",
         workflowId:plan.workflowId,
         summary:plan.summary,
-        tasks:execution.tasks
+        tasks:execution.tasks,
+        proposal:execution.proposal
       });
     } catch (error) {
       console.error("NISCO Agentic planning failed", error);
