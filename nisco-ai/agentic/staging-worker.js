@@ -1,7 +1,21 @@
 import { createModelPlan } from "./model-planner.js";
+import { DASHBOARD_HTML } from "./dashboard.js";
 
-function response(data, status = 200) {
-  return Response.json(data, {status, headers: {"Cache-Control":"no-store"}});
+function response(data, status = 200, extraHeaders = {}) {
+  return Response.json(data, {status, headers: {"Cache-Control":"no-store", "X-Content-Type-Options":"nosniff", "Referrer-Policy":"no-referrer", ...extraHeaders}});
+}
+function htmlResponse() {
+  return new Response(DASHBOARD_HTML, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "X-Frame-Options": "DENY",
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    }
+  });
 }
 async function readBody(request, maxBytes = 6000) {
   const length = Number(request.headers.get("Content-Length") || 0);
@@ -19,6 +33,9 @@ function authorized(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/dashboard")) {
+      return htmlResponse();
+    }
     if (!authorized(request, env)) return response({error:"Unauthorized"},401);
     if (request.method === "GET" && url.pathname === "/health") {
       return response({service:"nisco-agentic-staging",status:"ready",mode:"plan-only",productionAccess:false});
