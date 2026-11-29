@@ -1,6 +1,6 @@
 export function customerProposalPage(siteKey = "") {
   const key = String(siteKey || "").replace(/[&<>"']/g, "");
-  return String.raw\`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c35"><title>Business Proposal | NISCO</title>
+  return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c35"><title>Business Proposal | NISCO</title>
   <style>
   *{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#18343a;font-family:Inter,system-ui,Arial,sans-serif}main{max-width:900px;margin:auto;padding:26px 18px 60px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#126b70;color:white;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;font-weight:900;font-size:22px}.muted{color:#61777a}h1{font-size:clamp(28px,5vw,42px);margin:32px 0 8px}.panel{background:white;border:1px solid #dce8e5;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 10px 28px #163b3510}label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}input,textarea,select{width:100%;padding:13px;border:1px solid #c8d9d5;border-radius:10px;font:inherit;color:#18343a;background:#fff}textarea{min-height:110px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}button{border:0;background:#126b70;color:white;font-weight:750;padding:13px 18px;border-radius:10px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#e6f0ee;color:#14545a}.status{font-size:14px;margin-top:12px;white-space:pre-wrap}.proposal{white-space:pre-wrap;line-height:1.65;font-size:14px;background:#fbfdfc;border:1px solid #dce8e5;padding:20px;border-radius:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.notice{font-size:12px;line-height:1.5}.hidden{display:none!important}
   </style></head><body><main>
@@ -15,8 +15,8 @@ export function customerProposalPage(siteKey = "") {
   <label for="timeline">Desired timeframe (optional)</label><input id="timeline" maxlength="100" placeholder="e.g. Within 3 months">
   <label><input id="consent" type="checkbox" required style="width:auto;margin-right:8px">I agree that NISCO may use these details to prepare and respond to this proposal request.</label>
   <div class="notice muted" style="margin:12px 0">Your details are submitted to the NISCO staging service for testing. Do not enter confidential, payment-card, password or sensitive personal information. This staging form is not yet connected to production CRM or email.</div>
-  <div class="cf-turnstile" data-sitekey="\${key}" data-theme="light"></div>
-  <div class="actions"><button id="submitBtn" type="submit" \${key ? "" : "disabled"}>Generate my proposal</button></div><div id="status" class="status" role="status" aria-live="polite">\${key ? "" : "Staging setup required: Turnstile site key has not been configured."}</div>
+  <div class="cf-turnstile" data-sitekey="${key}" data-theme="light"></div>
+  <div class="actions"><button id="submitBtn" type="submit" ${key ? "" : "disabled"}>Generate my proposal</button></div><div id="status" class="status" role="status" aria-live="polite">${key ? "" : "Staging setup required: Turnstile site key has not been configured."}</div>
   </form></section>
   <section class="panel hidden" id="resultPanel"><h2>Your NISCO proposal</h2><p class="muted" id="proposalMeta"></p><div id="proposal" class="proposal"></div><div class="actions"><button id="downloadBtn">Download proposal PDF</button><button id="newBtn" class="secondary">Start another request</button></div><p class="notice muted">This is an AI-generated discovery-stage proposal, not a binding quotation. Scope, pricing, delivery dates and compliance obligations require NISCO and customer review.</p></section>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -42,5 +42,5 @@ export function customerProposalPage(siteKey = "") {
     let pdf="%PDF-1.4\n",offsets=[0];objects.forEach((obj,i)=>{offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+obj+"\nendobj\n"});const xref=pdf.length;pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";const blob=new Blob([pdf],{type:"application/pdf"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="NISCO-Proposal-"+data.id+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
   })();
-  </script></main></body></html>\`;
+  </script></main></body></html>`;
 }
