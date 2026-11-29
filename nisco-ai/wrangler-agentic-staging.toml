@@ -6,5 +6,10 @@ workers_dev = true
 [ai]
 binding = "AI"
 
+[[ratelimits]]
+name = "PROPOSAL_RATE_LIMITER"
+namespace_id = "2026111002"
+simple = { limit = 5, period = 60 }
+
 [observability]
 enabled = true
