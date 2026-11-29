@@ -8,11 +8,12 @@ const plan = {tasks:[
   {id:"r-3",agentId:"development",action:"design",actionType:"draft",title:"Draft implementation",description:"Recommend a technical approach."}
 ]};
 
-test("executes specialist agents sequentially and passes earlier outputs forward", async () => {
+test("executes specialist agents sequentially, passes context and consolidates a proposal", async () => {
   const calls=[];
   const ai={run:async(_model,args)=>{
     const input=JSON.parse(args.messages[1].content);
     calls.push(input);
+    if (!input.assignedTask) return {response:"Consolidated client proposal with assumptions, roadmap and open questions."};
     return {response:"Output from "+input.assignedTask.title};
   }};
   const result=await executeDraftPlan({plan,goal:"Build a supermarket website",ai});
@@ -21,6 +22,9 @@ test("executes specialist agents sequentially and passes earlier outputs forward
   assert.equal(result.tasks[2].status,"completed");
   assert.match(calls[2].previousAgentOutputs,/Qualify opportunity/);
   assert.match(calls[2].previousAgentOutputs,/Draft roadmap/);
+  assert.equal(calls.length,4);
+  assert.match(result.proposal,/Consolidated client proposal/);
+  assert.equal(result.executionMode,"sequential-agent-drafts-with-consolidation");
 });
 test("rejects side-effecting tasks before running them", async () => {
   let called=false;
