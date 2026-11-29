@@ -1,0 +1,48 @@
+name: Deploy NISCO Agentic AI (staging only)
+
+on:
+  push:
+    branches: [agentic-ai-staging]
+    paths:
+      - "nisco-ai/agentic/**"
+      - "nisco-ai/wrangler-agentic-staging.toml"
+      - ".github/workflows/deploy-agentic-staging.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nisco-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run NISCO AI and Agentic AI tests
+        run: npm test
+      - name: Validate agentic modules
+        run: |
+          node --check agentic/agents.js
+          node --check agentic/orchestrator.js
+          node --check agentic/model-planner.js
+          node --check agentic/staging-worker.js
+
+  deploy-staging:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: agentic-staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy isolated staging Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.36.0"
+          workingDirectory: "nisco-ai"
+          command: deploy --config wrangler-agentic-staging.toml
