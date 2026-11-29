@@ -36,12 +36,12 @@ footer{font-size:12px;color:#8fa1b8;text-align:center;margin-top:28px}
 <div class="agent"><b>Customer Support</b><small>Classifies enquiries and drafts replies.</small></div>
 </div></section>
 <section class="panel"><h2 style="font-size:18px;margin:0 0 12px">Start an agent run</h2><label for="goal">What would you like NISCO AI to plan?</label><textarea id="goal" maxlength="2000" placeholder="Example: Prepare a proposal and delivery plan for a customer who needs an e-commerce website."></textarea><div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted" style="font-size:12px">Maximum 2,000 characters · Plan-only mode</span><button id="run" disabled>Create AI plan</button></div></section>
-<section class="panel" id="resultPanel" hidden><div class="row" style="justify-content:space-between"><h2 style="font-size:18px;margin:0">Agent plan</h2><span id="runStatus" class="status"></span></div><p id="summary" class="muted"></p><div id="tasks"></div><details style="margin-top:14px"><summary class="muted">Technical response</summary><pre id="raw"></pre></details></section>
+<section class="panel" id="resultPanel" hidden><div class="row" style="justify-content:space-between"><h2 style="font-size:18px;margin:0">Agent plan</h2><div class="row"><span id="runStatus" class="status"></span><button id="copyAll" class="secondary" type="button">Copy all results</button></div></div><p id="copyMessage" class="muted" role="status" aria-live="polite" style="font-size:12px;margin:8px 0" hidden></p><p id="summary" class="muted"></p><div id="tasks"></div><details style="margin-top:14px"><summary class="muted">Technical response</summary><pre id="raw"></pre></details></section>
 <footer>NISCO Agentic AI · Isolated staging environment · Production access disabled</footer>
 </main>
 <script>
 (()=> {
-let accessToken = "";
+let accessToken = "";\nlet latestResult = null;
 const $ = id => document.getElementById(id);
 function setMessage(text, kind) { $("message").textContent=text; $("connection").textContent=kind==="ok"?"Connected":kind==="bad"?"Connection failed":"Not connected"; $("connection").className="status "+(kind||""); }
 function authHeaders(){return {"Authorization":"Bearer "+accessToken};}
@@ -58,6 +58,53 @@ $("connect").addEventListener("click", async()=>{
  }catch(error){accessToken="";$("run").disabled=true;setMessage(error.message||"Could not connect.","bad");}
  finally{$("connect").disabled=false;}
 });
+$("copyAll").addEventListener("click",async()=>{
+ if(!latestResult)return;
+ const data=latestResult;
+ const lines=[
+  "NISCO AI — COMPLETE AGENT RUN",
+  "Goal: "+(data.goal||""),
+  "Status: "+(data.status||""),
+  "Environment: "+(data.environment||""),
+  "Execution mode: "+(data.executionMode||""),
+  "",
+  "SUMMARY",
+  data.summary||"",
+  "",
+  "SPECIALIST OUTPUTS",
+  ...(data.tasks||[]).flatMap((task,index)=>[
+   "",
+   (index+1)+". "+(task.title||task.action||"Specialist task"),
+   "Agent: "+(task.agentId||""),
+   "Status: "+(task.status||""),
+   "Task: "+(task.description||""),
+   "Output:",
+   (task.result||"No output returned.")
+  ]),
+  "",
+  "NOTE",
+  data.note||""
+ ];
+ const text=lines.join("\n");
+ const feedback=$("copyMessage");
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=text;area.setAttribute("readonly","");
+   area.style.position="fixed";area.style.opacity="0";
+   document.body.append(area);area.select();
+   const copied=document.execCommand("copy");area.remove();
+   if(!copied)throw new Error("Clipboard access is unavailable in this browser.");
+  }
+  feedback.textContent="All agent outputs copied. Paste the complete result into ChatGPT.";
+  feedback.hidden=false;
+ }catch(error){
+  feedback.textContent="Could not access clipboard. Please allow clipboard access in your browser and try again.";
+  feedback.hidden=false;
+ }
+});
 $("run").addEventListener("click",async()=>{
  const goal=$("goal").value.trim(); if(!goal)return;
  $("run").disabled=true;$("run").textContent="Planning…";
@@ -65,7 +112,7 @@ $("run").addEventListener("click",async()=>{
  try{
   const response=await fetch("/runs",{method:"POST",headers:{...authHeaders(),"Content-Type":"application/json"},body:JSON.stringify({goal}),cache:"no-store"});
   const data=await response.json(); if(!response.ok)throw new Error(data.error||"Planning failed.");
-  $("runStatus").textContent=data.status+" · "+data.environment+" · "+data.executionMode;
+  latestResult=data; $("copyAll").disabled=false; $("copyMessage").hidden=true;\n  $("runStatus").textContent=data.status+" · "+data.environment+" · "+data.executionMode;
   $("summary").textContent=data.summary||data.note||"Plan prepared.";
   const tasks=$("tasks");tasks.replaceChildren();
   for(const task of (data.tasks||[])){
