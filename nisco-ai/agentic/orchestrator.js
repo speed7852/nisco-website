@@ -18,7 +18,7 @@ export function planRun({ goal, runId, requestedBy = "owner", context = {}, crea
   if (!id) throw new TypeError("A runId is required for traceability.");
   const tasks = workflow.tasks.map(([agentId, action, actionType], index) => ({
     id: id + "-task-" + (index + 1), sequence: index + 1, agentId, action, actionType,
-    status: "planned", approvalRequired: actionType !== "read", result: null
+    status: "planned", approvalRequired: actionType !== "read" && actionType !== "draft", result: null
   }));
   return { id, workflowId: workflow.id, goal: cleanGoal, requestedBy: clean(requestedBy,120) || "owner",
     createdAt, context: context && typeof context === "object" && !Array.isArray(context) ? context : {},
