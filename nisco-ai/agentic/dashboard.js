@@ -41,7 +41,8 @@ footer{font-size:12px;color:#8fa1b8;text-align:center;margin-top:28px}
 </main>
 <script>
 (()=> {
-let accessToken = "";\nlet latestResult = null;
+let accessToken = "";
+let latestResult = null;
 const $ = id => document.getElementById(id);
 function setMessage(text, kind) { $("message").textContent=text; $("connection").textContent=kind==="ok"?"Connected":kind==="bad"?"Connection failed":"Not connected"; $("connection").className="status "+(kind||""); }
 function authHeaders(){return {"Authorization":"Bearer "+accessToken};}
@@ -112,7 +113,8 @@ $("run").addEventListener("click",async()=>{
  try{
   const response=await fetch("/runs",{method:"POST",headers:{...authHeaders(),"Content-Type":"application/json"},body:JSON.stringify({goal}),cache:"no-store"});
   const data=await response.json(); if(!response.ok)throw new Error(data.error||"Planning failed.");
-  latestResult=data; $("copyAll").disabled=false; $("copyMessage").hidden=true;\n  $("runStatus").textContent=data.status+" · "+data.environment+" · "+data.executionMode;
+  latestResult=data; $("copyAll").disabled=false; $("copyMessage").hidden=true;
+  $("runStatus").textContent=data.status+" · "+data.environment+" · "+data.executionMode;
   $("summary").textContent=data.summary||data.note||"Plan prepared.";
   const tasks=$("tasks");tasks.replaceChildren();
   for(const task of (data.tasks||[])){
