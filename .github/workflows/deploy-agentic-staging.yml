@@ -46,3 +46,16 @@ jobs:
           wranglerVersion: "4.36.0"
           workingDirectory: "nisco-ai"
           command: deploy --config wrangler-agentic-staging.toml
+
+      - name: Install private staging API token
+        working-directory: nisco-ai
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NISCO_AGENTIC_STAGING_TOKEN: ${{ secrets.NISCO_AGENTIC_STAGING_TOKEN }}
+        run: |
+          if [ -z "$NISCO_AGENTIC_STAGING_TOKEN" ]; then
+            echo "NISCO_AGENTIC_STAGING_TOKEN GitHub secret is missing."
+            exit 1
+          fi
+          printf '%s' "$NISCO_AGENTIC_STAGING_TOKEN" | npx --yes wrangler@4.36.0 secret put NISCO_AGENTIC_STAGING_TOKEN --config wrangler-agentic-staging.toml
