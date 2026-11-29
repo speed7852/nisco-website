@@ -27,6 +27,7 @@ export function validateModelPlan(value, runId) {
   for (const task of plan.tasks) {
     if (!task || typeof task !== "object" || Array.isArray(task)) throw new Error("Invalid task.");
     if (!Object.hasOwn(AGENTS, task.agentId)) throw new Error("Model selected an unknown agent.");
+    if (!ALLOWED_ACTIONS.has(task.actionType)) throw new Error("Model requested a side-effecting action; rejected.");
   }
   if (plan.tasks.length !== 5 || plan.tasks.length > MAX_TASKS) throw new Error("A complete NISCO run requires exactly five specialist tasks.");
   const assignedAgents = new Set(plan.tasks.map(task => task.agentId));
