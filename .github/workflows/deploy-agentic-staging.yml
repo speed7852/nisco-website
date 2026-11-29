@@ -31,6 +31,7 @@ jobs:
           node --check agentic/orchestrator.js
           node --check agentic/model-planner.js
           node --check agentic/staging-worker.js
+          node --check agentic/dashboard.js
 
   deploy-staging:
     needs: test
