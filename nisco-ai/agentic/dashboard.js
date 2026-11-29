@@ -36,6 +36,7 @@ footer{font-size:12px;color:#8fa1b8;text-align:center;margin-top:28px}
 <div class="agent"><b>Customer Support</b><small>Classifies enquiries and drafts replies.</small></div>
 </div></section>
 <section class="panel"><h2 style="font-size:18px;margin:0 0 12px">Start an agent run</h2><label for="goal">What would you like NISCO AI to plan?</label><textarea id="goal" maxlength="2000" placeholder="Example: Prepare a proposal and delivery plan for a customer who needs an e-commerce website."></textarea><div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted" style="font-size:12px">Maximum 2,000 characters · Plan-only mode</span><button id="run" disabled>Create AI plan</button></div></section>
+<section class="panel" id="proposalPanel" hidden><h2 style="font-size:18px;margin:0 0 12px">Consolidated client proposal</h2><pre id="proposal"></pre></section>
 <section class="panel" id="resultPanel" hidden><div class="row" style="justify-content:space-between"><h2 style="font-size:18px;margin:0">Agent plan</h2><div class="row"><span id="runStatus" class="status"></span><button id="copyAll" class="secondary" type="button">Copy all results</button></div></div><p id="copyMessage" class="muted" role="status" aria-live="polite" style="font-size:12px;margin:8px 0" hidden></p><p id="summary" class="muted"></p><div id="tasks"></div><details style="margin-top:14px"><summary class="muted">Technical response</summary><pre id="raw"></pre></details></section>
 <footer>NISCO Agentic AI · Isolated staging environment · Production access disabled</footer>
 </main>
@@ -127,6 +128,8 @@ $("run").addEventListener("click",async()=>{
    tasks.append(article);
   }
   $("raw").textContent=JSON.stringify(data,null,2);$("resultPanel").hidden=false;
+  $("proposal").textContent=data.proposal||"Consolidated proposal was not returned.";
+  $("proposalPanel").hidden=!data.proposal;
  }catch(error){setMessage(error.message||"Request failed.","bad");}
  finally{$("run").disabled=!accessToken;$("run").textContent="Create AI plan";}
 });
