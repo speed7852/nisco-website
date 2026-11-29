@@ -7,7 +7,7 @@ const MAX_TASKS = 8;
 function extractJson(value) {
   if (value && typeof value === "object") return value;
   if (typeof value !== "string") throw new Error("Model returned no structured plan.");
-  const trimmed = value.trim().replace(/^\u0060{3}(?:json)?\s*/i, "").replace(/\s*\u0060{3}$/i, "");
+  const trimmed = value.trim().replace(/^\\u0060{3}(?:json)?\\s*/i, "").replace(/\\s*\\u0060{3}$/i, "");
   try { return JSON.parse(trimmed); }
   catch {
     const start = trimmed.indexOf("{");
@@ -22,14 +22,18 @@ export function validateModelPlan(value, runId) {
   if (!plan || typeof plan !== "object" || Array.isArray(plan) || !Array.isArray(plan.tasks)) {
     throw new Error("Model plan must contain a tasks array.");
   }
+  // Validate supplied agent identities before completeness so malformed plans
+  // report the actionable cause (for example, an unknown agent) deterministically.
+  for (const task of plan.tasks) {
+    if (!task || typeof task !== "object" || Array.isArray(task)) throw new Error("Invalid task.");
+    if (!Object.hasOwn(AGENTS, task.agentId)) throw new Error("Model selected an unknown agent.");
+  }
   if (plan.tasks.length !== 5 || plan.tasks.length > MAX_TASKS) throw new Error("A complete NISCO run requires exactly five specialist tasks.");
-  const assignedAgents = new Set(plan.tasks.map(task => task?.agentId));
+  const assignedAgents = new Set(plan.tasks.map(task => task.agentId));
   if (assignedAgents.size !== 5 || Object.keys(AGENTS).some(id => !assignedAgents.has(id))) {
     throw new Error("A complete NISCO run must assign one task to each specialist agent.");
   }
   const tasks = plan.tasks.map((task, index) => {
-    if (!task || typeof task !== "object" || Array.isArray(task)) throw new Error("Invalid task.");
-    if (!Object.hasOwn(AGENTS, task.agentId)) throw new Error("Model selected an unknown agent.");
     if (typeof task.action !== "string" || !/^[a-z][a-z0-9_]{1,63}$/.test(task.action)) throw new Error("Invalid task action.");
     if (!ALLOWED_ACTIONS.has(task.actionType)) throw new Error("Model requested a side-effecting action; rejected.");
     const agent = AGENTS[task.agentId];
