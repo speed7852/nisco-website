@@ -11,7 +11,7 @@ test("serves the dashboard shell without exposing API access", async () => {
   const body = await response.text();
   assert.match(body, /NISCO Agent Control Centre/);
   assert.match(body, /Private staging access token/);
-  assert.match(body, /session|memory/i);
+  assert.match(body, /session|memory/i);\n  assert.match(body, /id="copyAll"/);\n  assert.match(body, /Copy all results/);\n  assert.match(body, /SPECIALIST OUTPUTS/);
 });
 
 test("protects health endpoint when no bearer token is supplied", async () => {
