@@ -73,7 +73,9 @@ $("run").addEventListener("click",async()=>{
    const title=document.createElement("h3");title.textContent=task.title||task.action;
    const desc=document.createElement("p");desc.textContent=task.description||"";
    const meta=document.createElement("div");meta.className="meta";meta.textContent=(task.agentId||"agent")+" · "+(task.actionType||"draft")+" · "+(task.status||"planned");
-   article.append(title,desc,meta);tasks.append(article);
+   article.append(title,desc,meta);
+   if(task.result){const output=document.createElement("p");output.style.marginTop="12px";output.style.whiteSpace="pre-wrap";output.textContent=task.result;article.append(output);}
+   tasks.append(article);
   }
   $("raw").textContent=JSON.stringify(data,null,2);$("resultPanel").hidden=false;
  }catch(error){setMessage(error.message||"Request failed.","bad");}
