@@ -1,0 +1,36 @@
+name: Test NISCO Agentic AI staging
+
+on:
+  push:
+    branches: [agentic-ai-staging]
+    paths:
+      - "nisco-ai/agentic/**"
+      - "nisco-ai/package.json"
+      - ".github/workflows/test-agentic-ai.yml"
+  pull_request:
+    branches: [agentic-ai-staging]
+    paths:
+      - "nisco-ai/agentic/**"
+      - "nisco-ai/package.json"
+
+permissions:
+  contents: read
+
+jobs:
+  agentic-foundation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nisco-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run existing NISCO AI and new Agentic AI tests
+        run: npm test
+      - name: Check Agentic AI module syntax
+        run: |
+          node --check agentic/agents.js
+          node --check agentic/orchestrator.js
+          node --check agentic/index.js
