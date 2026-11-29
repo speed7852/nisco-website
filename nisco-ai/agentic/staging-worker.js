@@ -1,4 +1,5 @@
 import { createModelPlan } from "./model-planner.js";
+import { executeDraftPlan } from "./agent-runner.js";
 import { DASHBOARD_HTML } from "./dashboard.js";
 
 function response(data, status = 200, extraHeaders = {}) {
@@ -56,14 +57,17 @@ export default {
     const runId = crypto.randomUUID();
     try {
       const plan = await createModelPlan({goal:goal.trim(),runId,ai:env.AI});
+      const execution = await executeDraftPlan({plan,goal:goal.trim(),ai:env.AI});
       return response({
         id:runId,
         goal:goal.trim(),
-        status:"planned",
+        status:execution.status,
         environment:"staging",
-        executionMode:"plan-only",
-        note:"Tasks are drafts only. No external actions or production deployment are executed.",
-        ...plan
+        executionMode:execution.executionMode,
+        note:"Specialist agents completed sequential analysis and draft work only. No external actions or production deployment were executed.",
+        workflowId:plan.workflowId,
+        summary:plan.summary,
+        tasks:execution.tasks
       });
     } catch (error) {
       console.error("NISCO Agentic planning failed", error);
