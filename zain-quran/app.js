@@ -52,6 +52,7 @@ case"clear-recordings":if(confirm("Delete all recordings on this device?")){cons
 case"reset":if(confirm("Reset all learning progress?")){state={...base};save();render()}break;
 }});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;save();render()}));
+audio.addEventListener("timeupdate",()=>{const t=timings.find(x=>x.ayah===state.ayah);if(t&&t.end&&audio.currentTime>=t.end/1000){audio.pause();audio.currentTime=t.end/1000}});
 const install=document.querySelector("#installBtn");let promptEvent=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;install.classList.remove("hidden")});install?.addEventListener("click",async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;install.classList.add("hidden")}});
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 setInterval(()=>{if(document.visibilityState==="visible"&&["lesson","studio","learn"].includes(state.tab)){const d=new Date().toLocaleDateString("en-CA");if(state.practiceDate!==d){state.practiceDate=d;state.minutes=0}state.minutes=(state.minutes||0)+1;save()}},60000);
