@@ -1,4 +1,4 @@
-const VERSION="zainab-quran-v4";
+const VERSION="zainab-quran-v5";
 const STATIC=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("zainab-quran-v")&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
