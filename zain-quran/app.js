@@ -1,5 +1,5 @@
 
-const API="https://api.alquran.cloud/v1",AUDIO="https://everyayah.com/data/Alafasy_128kbps";
+const API="https://api.alquran.cloud/v1",AUDIO="https://verses.quran.com/Alafasy/mp3";
 const initial={tab:"home",surah:78,ayah:1,goal:10,progress:{},minutes:0,sessions:0,practiceDates:[]};
 let state={...initial};try{state={...initial,...JSON.parse(localStorage.getItem("zainab-quran-v4")||"{}")}}catch{}
 let surahs=[],ayahs=[],recorder=null,stream=null,recording=false;
