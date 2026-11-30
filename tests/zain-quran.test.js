@@ -27,5 +27,5 @@ test("Memorisation status, goals, achievements and parent review exist",()=>{
  assert.match(app,/state\.progress/);assert.match(app,/state\.goal/);assert.match(app,/count\("memorised"\)/);assert.match(app,/function progress/);assert.match(app,/Confirm memorisation/);
 });
 test("Security policy permits Quran text, Mishary audio and local microphone use",()=>{
- assert.match(headers,/https:\/\/api\.alquran\.cloud/);assert.match(headers,/https:\/\/everyayah\.com/);assert.match(headers,/microphone=\(self\)/);assert.match(headers,/media-src 'self' blob:/);
+ assert.match(headers,/https:\/\/api\.alquran\.cloud/);assert.match(headers,/https:\/\/verses\.quran\.com/);assert.match(headers,/microphone=\(self\)/);assert.match(headers,/media-src 'self' blob:/);
 });
