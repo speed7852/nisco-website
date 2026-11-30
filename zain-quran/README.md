@@ -1,13 +1,13 @@
 # Zainab's Quran Journey
 
-A learning-first, child-focused PWA inside NISCO at `/zain-quran/`. Version 4 is scoped only to Juz Amma (Juz 30), Surahs An-Naba (78) through An-Nas (114).
+A learning-first, child-focused PWA inside NISCO at `/zain-quran/`. Version 5 is scoped only to Juz Amma (Juz 30), Surahs An-Naba (78) through An-Nas (114).
 
 ## Product experience
 
 - Personal Quran garden dashboard with memorisation progress and daily practice goal.
 - Juz Amma Surah explorer with individual Surah progress.
 - One-ayah learning flow: Arabic Uthmani text, English meaning, listen, repeat, hide-and-recall practice.
-- Mishary Rashid Alafasy is the fixed reciter. Verse audio uses EveryAyah's Alafasy 128kbps per-ayah URL pattern.
+- Mishary Rashid Alafasy is the fixed reciter. Verse audio streams Mishary Rashid Alafasy's ayah-by-ayah files from Quran Foundation's `verses.quran.com` audio CDN (`Alafasy/mp3`).
 - Voice recording per ayah using browser MediaRecorder; recordings are saved in IndexedDB on the current device.
 - Practice status is separate from memorised status. A parent or teacher must confirm memorisation after the child recites independently.
 - Memorisation overview, progress garden, badges, goals and parent review area.
