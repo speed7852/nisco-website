@@ -11,11 +11,11 @@ const [html,app,sw,manifest,headers]=await Promise.all([
 test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
  assert.match(html,/Zainab's Quran Journey/);
  for(const tab of ["home","learn","memorise","studio","progress","parent"])assert.match(html,new RegExp('data-tab="'+tab+'"'));
- assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v4/);
+ assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v5/);
 });
 test("Scope is strictly Juz Amma and the requested reciter",()=>{
  assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);
- assert.match(app,/s\.number>=78&&s\.number<=114/);assert.match(app,/verses\\.quran\\.com\\/Alafasy\\/mp3/);
+ assert.match(app,/s\.number>=78&&s\.number<=114/);assert.match(app,/verses\.quran\.com\/Alafasy\/mp3/);
 });
 test("Learning experience has listen, repeat, hide-to-recall and verse navigation",()=>{
  for(const token of ['data-action="play"','data-action="repeat"','data-action="hide"','data-action="previous"','data-action="next"','data-action="practised"'])assert.ok(app.includes(token),token);
