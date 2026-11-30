@@ -11,7 +11,7 @@ const [html,app,sw,manifest,headers]=await Promise.all([
 test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
  assert.match(html,/Zainab's Quran Journey/);
  for(const tab of ["home","learn","memorise","studio","progress","parent"])assert.match(html,new RegExp('data-tab="'+tab+'"'));
- assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v5/);
+ assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v6/);
 });
 test("Scope is strictly Juz Amma and the requested reciter",()=>{
  assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);
@@ -28,4 +28,11 @@ test("Memorisation status, goals, achievements and parent review exist",()=>{
 });
 test("Security policy permits Quran text, Mishary audio and local microphone use",()=>{
  assert.match(headers,/https:\/\/api\.alquran\.cloud/);assert.match(headers,/https:\/\/verses\.quran\.com/);assert.match(headers,/microphone=\(self\)/);assert.match(headers,/media-src 'self' blob:/);
+});
+test("Airy blue dashboard and unified play/pause controls are available",()=>{
+ assert.match(app,/function syncAudioButtons/);
+ assert.match(app,/function toggleAudio/);
+ assert.match(app,/data-action="surprise"/);
+ assert.match(app,/data-action="daily-review"/);
+ assert.match(await readFile(new URL("../zain-quran/styles.css",import.meta.url),"utf8"),/Airy blue theme/);
 });
