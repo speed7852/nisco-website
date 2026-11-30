@@ -16,7 +16,7 @@ async function recordDelete(k){const d=await db();return new Promise((ok,no)=>{c
 const currentSurah=()=>surahs.find(s=>s.number===state.surah), currentVerse=()=>verses.find(v=>v.surah.number===state.surah&&v.numberInSurah===state.ayah), group=()=>verses.filter(v=>v.surah.number===state.surah);
 const pct=()=>Math.round(state.done.length/(verses.length||564)*100);
 async function load(){
- try{const [j,en,m]=await Promise.all([quran("/juz/30/quran-uthmani"),quran("/juz/30/en.sahih"),quran("/surah")]);surahs=m.surahs.filter(s=>s.number>=78&&s.number<=114);verses=j.ayahs.map(a=>({...a,translation:en.ayahs.find(x=>x.number===a.number)?.text||""}));localStorage.setItem("zq-juz30",JSON.stringify({surahs,verses}));render()}
+ try{const [j,en,m]=await Promise.all([quran("/juz/30/quran-uthmani"),quran("/juz/30/en.sahih"),quran("/surah")]);surahs=(Array.isArray(m)?m:m.surahs).filter(s=>s.number>=78&&s.number<=114);verses=j.ayahs.map(a=>({...a,translation:en.ayahs.find(x=>x.number===a.number)?.text||""}));localStorage.setItem("zq-juz30",JSON.stringify({surahs,verses}));render()}
  catch(e){try{const c=JSON.parse(localStorage.getItem("zq-juz30")||"null");if(!c)throw e;surahs=c.surahs;verses=c.verses;render();toast("Using saved Juz Amma content.")}catch{view.innerHTML='<section><h2>Let’s reconnect</h2><p>Connect to the internet once to load Juz Amma.</p><button class="primary" onclick="location.reload()">Try again</button></section>'}}
 }
 async function audioForSurah(){
