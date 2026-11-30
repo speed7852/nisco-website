@@ -1,35 +1,40 @@
 # Zainab's Quran Journey
 
-A private, mobile-first PWA inside the NISCO Cloudflare Pages site at `/zain-quran/`. This release is intentionally limited to Juz Amma (Juz 30), Surahs An-Naba (78) through An-Nas (114).
+A learning-first, child-focused PWA inside NISCO at `/zain-quran/`. Version 4 is scoped only to Juz Amma (Juz 30), Surahs An-Naba (78) through An-Nas (114).
 
-## Learning experience
+## Product experience
 
-- Arabic Uthmani Quran text and English Sahih International translation.
-- Mishary Rashid Alafasy is the only configured reciter.
-- Surah and verse navigation, verse playback using available MP3Quran ayah timing metadata, and repeat.
-- Verse-by-verse voice recording with MediaRecorder; recordings are stored locally in IndexedDB on the device and are not uploaded to NISCO.
-- Practice checklists, self-reflection, daily practice goal, streak, progress and achievement garden.
-- Parent view for progress and local recording deletion.
-- Installable PWA shell and cached Juz Amma text after first successful load.
+- Personal Quran garden dashboard with memorisation progress and daily practice goal.
+- Juz Amma Surah explorer with individual Surah progress.
+- One-ayah learning flow: Arabic Uthmani text, English meaning, listen, repeat, hide-and-recall practice.
+- Mishary Rashid Alafasy is the fixed reciter. Verse audio uses EveryAyah's Alafasy 128kbps per-ayah URL pattern.
+- Voice recording per ayah using browser MediaRecorder; recordings are saved in IndexedDB on the current device.
+- Practice status is separate from memorised status. A parent or teacher must confirm memorisation after the child recites independently.
+- Memorisation overview, progress garden, badges, goals and parent review area.
+- No leaderboards, public profiles, advertisements, or manipulative streak pressure.
 
-## Assessment limits and child safety
+## Assessment integrity
 
-The app does not claim automated speech recognition or automated tajweed grading. Its checklists are self-reflection prompts; a parent or qualified Quran teacher should verify pronunciation, tajweed and memorisation. Recordings stay in the current browser/device. There is no login, public profile, leaderboard, advertising, or remote recording upload. Parent controls are a convenience screen, not a password-protected account boundary; supervise access to the device.
+The app does not claim AI speech recognition or automatic Tajweed grading. Self-reflection and practice tracking are not recitation assessments. Parent/teacher confirmation is required before an ayah is marked memorised. Qualified Quran teacher feedback remains important for pronunciation and Tajweed.
 
-## Content sources
+## Privacy
 
-- Quran text and Sahih International translation: Al Quran Cloud API.
-- Reciter catalogue, audio URLs and available verse timings: MP3Quran API.
-- The app streams provider audio and does not rehost Quran or recitation files. Availability and timing metadata depend on provider service and terms.
+Voice recordings and progress are stored locally in the browser/device. They are not uploaded to NISCO servers. There is no cloud sync or recovery if browser data is cleared. The parent screen is not a secure login boundary; supervise the device.
 
-## Deploy and install
+## Content and audio
 
-The app is a static directory in the NISCO repository. The existing Cloudflare Pages project serves it at `/zain-quran/` when the repository's production branch is deployed. Open the path over HTTPS in Chrome on Android and choose Install app / Add to Home Screen.
+- Arabic Quran text and Sahih International English translation: Al Quran Cloud API.
+- Individual ayah audio: EveryAyah, Alafasy_128kbps.
+- Audio is streamed from the provider; NISCO does not rehost it.
 
-## Known limitations
+## Install
 
-- First content load and reciter catalogue lookup require internet access.
-- Offline shell and Quran text cache after a successful online load. Recitation audio offline caching is not yet implemented.
-- Ayah-level audio seek depends on MP3Quran timing metadata. If timings are absent, the audio player starts the complete Surah instead.
-- Recording requires HTTPS, browser microphone permission, and MediaRecorder support.
-- Learning progress and recordings are device-local; there is no cloud sync or backup.
+Open the HTTPS NISCO Pages route `/zain-quran/` in Chrome on Android and use Install app / Add to Home Screen. First-time Quran text and audio loading require internet.
+
+## Known limitations before wider release
+
+- Verify audio playback on the target Android device and network.
+- Verify microphone permission and saved recording playback on the target device.
+- Progress and recordings are device-local; no multi-device synchronisation.
+- Tajweed and recitation accuracy require a qualified human reviewer.
+- Offline audio download is not implemented.
