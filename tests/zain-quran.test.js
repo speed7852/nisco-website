@@ -6,7 +6,8 @@ const [html,app,sw,manifest,headers,css]=await Promise.all([
  readFile(new URL("../zain-quran/app.js",import.meta.url),"utf8"),
  readFile(new URL("../zain-quran/sw.js",import.meta.url),"utf8"),
  readFile(new URL("../zain-quran/manifest.webmanifest",import.meta.url),"utf8"),
- readFile(new URL("../_headers",import.meta.url),"utf8"),\n readFile(new URL("../zain-quran/styles.css",import.meta.url),"utf8")
+ readFile(new URL("../_headers",import.meta.url), "utf8"),
+ readFile(new URL("../zain-quran/styles.css",import.meta.url),"utf8")
 ]);
 test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
  assert.match(html,/Zainab's Quran Journey/);
