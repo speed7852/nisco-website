@@ -28,7 +28,7 @@ function learn(){return header("JUZ AMMA · 30TH JUZ","Choose a Surah","37 Surah
 function reader(){
  const list=group(),s=sNow(),done=state.readAyahs||0;
  return '<button class="back-link" data-tab="learn">← All Surahs</button>'+header("QURAN READING · JUZ AMMA",esc(s?.englishName||"Read Quran"),"Read at your own pace. Your place is saved on this device.")+
- '<section class="reader-goal"><div><span class="eyebrow">TODAY’S READING</span><h2>'+done+' verses read</h2><small>'+state.minutes+' minutes in your Quran journey</small></div><div class="reader-ring"><b>'+Math.min(100,Math.round(done/Math.max(1,state.goal*2)*100))+'%</b></div></section>'+
+ '<section class="reader-goal"><div><span class="eyebrow">TODAY’S READING</span><h2>'+done+' verses read</h2><small>'+state.minutes+' minutes in your Quran journey</small></div><div class="reader-ring"><b>'+Math.min(100,Math.round((state.minutes||0)/Math.max(1,state.goal)*100))+'%</b></div></section>'+
  '<div class="reader-toolbar"><button class="soft-button" data-action="translation">'+(state.readerTranslation?"Hide meaning":"Show meaning")+'</button><button class="soft-button" data-action="reader-start">Start from top</button><span class="reader-surah">'+esc(s?.englishName||"")+'</span></div>'+
  '<article class="mushaf-page" dir="rtl" lang="ar"><div class="mushaf-heading"><span>سُورَةُ '+esc(s?.name||"")+'</span><small>﴿ '+(s?.number||78)+' ﴾</small></div>'+
  list.map(a=>'<span class="mushaf-ayah" data-ayah="'+a.numberInSurah+'">'+esc(a.text)+' <span class="verse-rosette">۞'+a.numberInSurah+'۞</span></span>').join(" ")+
@@ -60,5 +60,5 @@ if("serviceWorker"in navigator){
  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(registration=>registration.update()).catch(()=>{});
 }
 if(state.minuteDate!==new Date().toLocaleDateString("en-CA")){state.minutes=0;state.minuteDate=new Date().toLocaleDateString("en-CA");save()}
-setInterval(()=>{if(document.visibilityState==="visible"&&["learn","lesson","studio","memorise"].includes(state.tab)){state.minutes=(state.minutes||0)+1;save()}},60000);
+setInterval(()=>{if(document.visibilityState==="visible"&&["learn","lesson","reader","studio","memorise"].includes(state.tab)){state.minutes=(state.minutes||0)+1;save()}},60000);
 load();
