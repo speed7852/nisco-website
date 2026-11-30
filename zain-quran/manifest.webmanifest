@@ -1,11 +1,11 @@
 {
-  "name":"Zain Quran",
-  "short_name":"Zain Quran",
-  "description":"A calm Quran reading and listening companion",
+  "name":"Zainab's Quran Journey",
+  "short_name":"Zainab Quran",
+  "description":"A personal Juz Amma learning, memorisation and recitation companion",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",
-  "background_color":"#f7f5ef",
-  "theme_color":"#174b3b",
+  "background_color":"#fbf8ef",
+  "theme_color":"#28634f",
   "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
