@@ -12,7 +12,7 @@ const [html,app,sw,manifest,headers,css]=await Promise.all([
 test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
  assert.match(html,/Zainab's Quran Journey/);
  for(const tab of ["home","learn","memorise","studio","progress","parent"])assert.match(html,new RegExp('data-tab="'+tab+'"'));
- assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v7/);
+ assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v8/);
 });
 test("Scope is strictly Juz Amma and the requested reciter",()=>{
  assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);
@@ -36,4 +36,13 @@ test("Airy blue dashboard and unified play/pause controls are available",()=>{
  assert.match(app,/data-action="surprise"/);
  assert.match(app,/data-action="daily-review"/);
  assert.match(css,/Airy blue theme/);
+});
+
+test("Quranly-inspired continuous Mushaf reader is available",()=>{
+ assert.match(app,/function reader\(\)/);
+ assert.match(app,/data-action="open-reader"/);
+ assert.match(app,/data-reader-ayah=/);
+ assert.match(app,/data-action="reader-next"/);
+ assert.match(css,/Quranly-inspired focused Mushaf reading view/);
+ assert.match(css,/\.mushaf-verses/);
 });
