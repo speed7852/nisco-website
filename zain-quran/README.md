@@ -1,36 +1,35 @@
-# Zain Quran PWA
+# Zainab's Quran Journey
 
-This is a standalone, installable PWA served from the NISCO static Cloudflare Pages project at `/zain-quran/`. It does not replace the NISCO homepage or its Worker.
+A private, mobile-first PWA inside the NISCO Cloudflare Pages site at `/zain-quran/`. This release is intentionally limited to Juz Amma (Juz 30), Surahs An-Naba (78) through An-Nas (114).
 
-## Features
+## Learning experience
 
-- Arabic Uthmani Quran text with Sahih International English translation.
-- Reciter catalogue integration for Saud Al-Shuraim, Saad Al-Ghamdi, Yasser Al-Dosari and Mishary Al-Afasy.
-- Full-Surah MP3 playback, verse navigation and repeat using provider ayah timings where available.
-- Local bookmarks, daily reading goal, reading-time counter and consecutive-day streak.
-- Installable app shell with service-worker caching.
-- User-triggered Surah audio download into browser Cache Storage for offline listening.
+- Arabic Uthmani Quran text and English Sahih International translation.
+- Mishary Rashid Alafasy is the only configured reciter.
+- Surah and verse navigation, verse playback using available MP3Quran ayah timing metadata, and repeat.
+- Verse-by-verse voice recording with MediaRecorder; recordings are stored locally in IndexedDB on the device and are not uploaded to NISCO.
+- Practice checklists, self-reflection, daily practice goal, streak, progress and achievement garden.
+- Parent view for progress and local recording deletion.
+- Installable PWA shell and cached Juz Amma text after first successful load.
 
-## Content providers
+## Assessment limits and child safety
 
-- Quran text and translation: [Al Quran Cloud](https://alquran.cloud/api).
-- Reciter catalogue, audio URLs and ayah timing metadata: [MP3Quran API](https://www.mp3quran.net/eng/api).
+The app does not claim automated speech recognition or automated tajweed grading. Its checklists are self-reflection prompts; a parent or qualified Quran teacher should verify pronunciation, tajweed and memorisation. Recordings stay in the current browser/device. There is no login, public profile, leaderboard, advertising, or remote recording upload. Parent controls are a convenience screen, not a password-protected account boundary; supervise access to the device.
 
-The app does not host or redistribute Quran or recitation files. The app streams from the provider's servers. Offline downloads are stored locally in the user's browser and depend on provider CORS behaviour, device storage and applicable provider terms.
+## Content sources
 
-## Deploy
+- Quran text and Sahih International translation: Al Quran Cloud API.
+- Reciter catalogue, audio URLs and available verse timings: MP3Quran API.
+- The app streams provider audio and does not rehost Quran or recitation files. Availability and timing metadata depend on provider service and terms.
 
-The existing NISCO Cloudflare Pages project is configured as a static site with repository root as output. This app is a plain static directory, so it is available at `/zain-quran/` when the containing repository revision is deployed.
+## Deploy and install
 
-Install it from the browser's Install app / Add to Home Screen menu after opening the app over HTTPS.
-
-## Privacy and data
-
-No login, analytics or remote user database is used. Reading goals, streaks and bookmarks are stored in localStorage. Audio downloads are stored in Cache Storage on the current browser/device.
+The app is a static directory in the NISCO repository. The existing Cloudflare Pages project serves it at `/zain-quran/` when the repository's production branch is deployed. Open the path over HTTPS in Chrome on Android and choose Install app / Add to Home Screen.
 
 ## Known limitations
 
-- Streak, reading time, bookmarks and cached Surah text are device-local. A Surah must be opened online once to be available offline; progress does not sync across devices.
-- Audio playback uses the provider's complete Surah file and timing metadata for verse-level navigation. If timing metadata is unavailable for a particular recitation, the app may play the Surah as a continuous recording.
-- Offline download can fail if a provider blocks browser CORS requests or the device has insufficient storage.
-- Push notifications and background reminder scheduling are not enabled.
+- First content load and reciter catalogue lookup require internet access.
+- Offline shell and Quran text cache after a successful online load. Recitation audio offline caching is not yet implemented.
+- Ayah-level audio seek depends on MP3Quran timing metadata. If timings are absent, the audio player starts the complete Surah instead.
+- Recording requires HTTPS, browser microphone permission, and MediaRecorder support.
+- Learning progress and recordings are device-local; there is no cloud sync or backup.
