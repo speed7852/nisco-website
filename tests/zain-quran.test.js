@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import {readFile} from "node:fs/promises";
 const [html,app,sw,manifest,headers]=await Promise.all([
  readFile(new URL("../zain-quran/index.html",import.meta.url),"utf8"),
  readFile(new URL("../zain-quran/app.js",import.meta.url),"utf8"),
@@ -8,18 +8,24 @@ const [html,app,sw,manifest,headers]=await Promise.all([
  readFile(new URL("../zain-quran/manifest.webmanifest",import.meta.url),"utf8"),
  readFile(new URL("../_headers",import.meta.url),"utf8")
 ]);
-test("Zainab Quran is an installable standalone PWA",()=>{
- assert.match(html,/Zainab's Quran Journey/);assert.match(manifest,/"start_url":"\.\//);assert.match(manifest,/"scope":"\.\//);assert.match(manifest,/"display":"standalone"/);assert.match(sw,/addEventListener\("install"/);
+test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
+ assert.match(html,/Zainab's Quran Journey/);
+ for(const tab of ["home","learn","memorise","studio","progress","parent"])assert.match(html,new RegExp('data-tab="'+tab+'"'));
+ assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v4/);
 });
-test("The learning scope is limited to Juz Amma",()=>{
- assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);assert.match(app,/number>=78/);assert.match(app,/number<=114/);assert.match(app,/Mishary Alafasy/);
+test("Scope is strictly Juz Amma and the requested reciter",()=>{
+ assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);
+ assert.match(app,/s\.number>=78&&s\.number<=114/);assert.match(app,/Alafasy_128kbps/);
 });
-test("Verse-level learning and recitation recording are available",()=>{
- assert.match(app,/data-action="play"/);assert.match(app,/getUserMedia/);assert.match(app,/MediaRecorder/);assert.match(app,/zainab-quran-recordings/);assert.match(app,/data-action="assessment"/);
+test("Learning experience has listen, repeat, hide-to-recall and verse navigation",()=>{
+ for(const token of ['data-action="play"','data-action="repeat"','data-action="hide"','data-action="previous"','data-action="next"','data-action="practised"'])assert.ok(app.includes(token),token);
 });
-test("Progress, goals, achievements and local privacy controls are present",()=>{
- assert.match(app,/state\.done/);assert.match(app,/state\.goal/);assert.match(app,/function achievements/);assert.match(app,/clear-recordings/);assert.match(app,/not uploaded to NISCO/);
+test("Voice recording is stored locally and no automated Tajweed grade is claimed",()=>{
+ assert.match(app,/getUserMedia/);assert.match(app,/MediaRecorder/);assert.match(app,/indexedDB\.open/);assert.match(app,/not uploaded to NISCO/);assert.match(app,/does not automatically grade Tajweed/);
 });
-test("CSP permits the Quran providers and local voice recordings",()=>{
- assert.match(headers,/https:\/\/api\.alquran\.cloud/);assert.match(headers,/https:\/\/\*\.mp3quran\.net/);assert.match(headers,/microphone=\(self\)/);assert.match(headers,/media-src 'self' blob:/);
+test("Memorisation status, goals, achievements and parent review exist",()=>{
+ assert.match(app,/state\.progress/);assert.match(app,/state\.goal/);assert.match(app,/count\("memorised"\)/);assert.match(app,/function progress/);assert.match(app,/Confirm memorisation/);
+});
+test("Security policy permits Quran text, Mishary audio and local microphone use",()=>{
+ assert.match(headers,/https:\/\/api\.alquran\.cloud/);assert.match(headers,/https:\/\/everyayah\.com/);assert.match(headers,/microphone=\(self\)/);assert.match(headers,/media-src 'self' blob:/);
 });
