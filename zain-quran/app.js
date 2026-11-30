@@ -42,7 +42,13 @@ view.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b
 view.addEventListener("input",e=>{if(e.target.id==="surahSearch")$("#surahList").innerHTML=surahList(e.target.value)});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtn").classList.remove("hidden")});$("#installBtn")?.addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}});
-if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker"in navigator){
+ const hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(hadController&&!window.__zainabUpdateReloaded){window.__zainabUpdateReloaded=true;window.location.reload()}
+ });
+ navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(registration=>registration.update()).catch(()=>{});
+}
 if(state.minuteDate!==new Date().toLocaleDateString("en-CA")){state.minutes=0;state.minuteDate=new Date().toLocaleDateString("en-CA");save()}
 setInterval(()=>{if(document.visibilityState==="visible"&&["learn","lesson","studio","memorise"].includes(state.tab)){state.minutes=(state.minutes||0)+1;save()}},60000);
 load();
