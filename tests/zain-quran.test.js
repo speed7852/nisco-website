@@ -12,7 +12,7 @@ const [html,app,sw,manifest,headers,css]=await Promise.all([
 test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
  assert.match(html,/Zainab's Quran Journey/);
  for(const tab of ["home","learn","memorise","studio","progress","parent"])assert.match(html,new RegExp('data-tab="'+tab+'"'));
- assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v6/);
+ assert.match(manifest,/"display":"standalone"/);assert.match(sw,/zainab-quran-v7/);
 });
 test("Scope is strictly Juz Amma and the requested reciter",()=>{
  assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);
