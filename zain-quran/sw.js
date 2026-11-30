@@ -1,9 +1,28 @@
-const VERSION="zainab-quran-v5";
+const VERSION="zainab-quran-v7";
+const PREFIX="zainab-quran-v";
+const APP_PATH="/zain-quran/";
 const STATIC=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("zainab-quran-v")&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{
- const u=new URL(e.request.url);
- if(e.request.method!=="GET"||u.origin!==location.origin)return;
- e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{if(r.ok&&u.pathname.startsWith("/zain-quran/")){const copy=r.clone();caches.open(VERSION).then(cache=>cache.put(e.request,copy))}return r})));
+self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==VERSION).map(key=>caches.delete(key)));
+ await self.clients.claim();
+})()));
+self.addEventListener("fetch",event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=="GET"||url.origin!==self.location.origin||!url.pathname.startsWith(APP_PATH))return;
+ if(request.mode==="navigate"){
+  event.respondWith((async()=>{
+   try{const response=await fetch(request,{cache:"no-store"});if(response.ok){const cache=await caches.open(VERSION);await cache.put("./index.html",response.clone())}return response}
+   catch{return (await caches.match("./index.html"))||Response.error()}
+  })());
+  return;
+ }
+ event.respondWith((async()=>{
+  try{
+   const response=await fetch(request,{cache:"no-cache"});
+   if(response.ok){const cache=await caches.open(VERSION);await cache.put(request,response.clone())}
+   return response;
+  }catch{return (await caches.match(request))||Response.error()}
+ })());
 });
