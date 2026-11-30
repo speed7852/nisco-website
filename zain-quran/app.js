@@ -26,7 +26,7 @@ async function audioForSurah(){
  const m=(r?.moshaf||[]).find(x=>x.server&&Number(x.surah_total)>=114)||(r?.moshaf||[]).find(x=>x.server);
  if(!m)throw Error("Mishary Alafasy audio is not available right now.");
  audioUrl=m.server.replace(/\/?$/,"/")+String(state.surah).padStart(3,"0")+".mp3";
- try{const t=await get(MP3+"/ayat_timing?surah="+state.surah+"&read="+m.id),rows=Array.isArray(t)?t:(t.ayat_timing||t.data||t.timings||[]);timings=rows.map(x=>({ayah:Number(x.ayah||x.ayah_number),start:Number(x.start_time||x.startTime||0)})).filter(x=>x.ayah&&x.start>=0)}catch{timings=[]}
+ try{const t=await get(MP3+"/ayat_timing?surah="+state.surah+"&read="+m.id),rows=Array.isArray(t)?t:(t.ayat_timing||t.data||t.timings||[]);timings=rows.map(x=>({ayah:Number(x.ayah||x.ayah_number),start:Number(x.start_time||x.startTime||0),end:Number(x.end_time||x.endTime||0)})).filter(x=>x.ayah&&x.start>=0&&x.end>x.start)}catch{timings=[]}
  return audioUrl;
 }
 async function play(){try{const u=await audioForSurah();if(audio.src!==u){audio.src=u;await new Promise((ok,no)=>{audio.onloadedmetadata=ok;audio.onerror=()=>no(Error("Audio could not be loaded."))})}const t=timings.find(x=>x.ayah===state.ayah);if(t)audio.currentTime=t.start/1000;else if(state.ayah>1){audio.currentTime=0;toast("Verse timing unavailable; playing the Surah from the beginning.")}await audio.play()}catch(e){toast(e.message)}}
