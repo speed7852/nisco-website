@@ -15,7 +15,7 @@ test("Zainab Quran is an installable PWA with learning-first navigation",()=>{
 });
 test("Scope is strictly Juz Amma and the requested reciter",()=>{
  assert.match(app,/\/juz\/30\/quran-uthmani/);assert.match(app,/\/juz\/30\/en\.sahih/);
- assert.match(app,/s\.number>=78&&s\.number<=114/);assert.match(app,/Alafasy_128kbps/);
+ assert.match(app,/s\.number>=78&&s\.number<=114/);assert.match(app,/verses\\.quran\\.com\\/Alafasy\\/mp3/);
 });
 test("Learning experience has listen, repeat, hide-to-recall and verse navigation",()=>{
  for(const token of ['data-action="play"','data-action="repeat"','data-action="hide"','data-action="previous"','data-action="next"','data-action="practised"'])assert.ok(app.includes(token),token);
