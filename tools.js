@@ -107,7 +107,7 @@
     rag() {
       const name=value("rag-name"), status=value("rag-status"), progress=number("rag-progress");
       if(!required(name)||!Number.isFinite(progress)||progress<0||progress>100) return show("rag-result","Enter a project name and progress between 0 and 100%.",false);
-      show("rag-result",`PROJECT STATUS: ${name}\nOverall — ${status} | Progress — ${progress}%\nHighlights — ${value("rag-highlights")||"Not provided"}\nRisks / blockers — ${value("rag-risks")||"None recorded"}\nNext steps — ${value("rag-next")||"Not provided"}`);
+      show("rag-result",`PROJECT STATUS — ${name}\nOverall — ${status} | Progress — ${progress}%\nHighlights — ${value("rag-highlights")||"Not provided"}\nRisks / blockers — ${value("rag-risks")||"None recorded"}\nNext steps — ${value("rag-next")||"Not provided"}`);
     },
     minutes() {
       const title=value("minutes-title");
