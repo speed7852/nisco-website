@@ -2,12 +2,12 @@
 
 NISCO exposes a stateless Streamable HTTP MCP endpoint from the Cloudflare Worker.
 
-- Endpoint: `https://nisco-ai.speedhome7852.workers.dev/mcp`
-- Protocol version: `2025-06-18`
-- Transport: Streamable HTTP (JSON-RPC over HTTP POST)
-- Authentication: `Authorization: Bearer <token>`
-- Token binding: `MCP_API_TOKEN` if configured; otherwise the existing `ADMIN_API_TOKEN` secret.
-- Database: existing Cloudflare D1 database `nisco-ai-leads`.
+- Endpoint — `https://nisco-ai.speedhome7852.workers.dev/mcp`
+- Protocol version — `2025-06-18`
+- Transport — Streamable HTTP (JSON-RPC over HTTP POST)
+- Authentication — `Authorization — Bearer <token>`
+- Token binding — `MCP_API_TOKEN` if configured. otherwise the existing `ADMIN_API_TOKEN` secret.
+- Database — existing Cloudflare D1 database `nisco-ai-leads`.
 
 ## Available tools
 
@@ -37,4 +37,4 @@ Authorization: Bearer <your-admin-api-token>
 
 Use a dedicated `MCP_API_TOKEN` secret in Cloudflare for MCP integrations when possible. If it is not set, the server currently accepts the existing `ADMIN_API_TOKEN` secret.
 
-This deployment makes the MCP server available; each ChatGPT, Claude, or other MCP client still needs to be configured and authorized separately. The endpoint is not automatically connected to those clients.
+This deployment makes the MCP server available. each ChatGPT, Claude, or other MCP client still needs to be configured and authorized separately. The endpoint is not automatically connected to those clients.
