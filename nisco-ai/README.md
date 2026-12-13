@@ -1,18 +1,18 @@
 # NISCO AI — Website Business Assistant
 
-NISCO AI is the guided business assistant embedded in the NISCO static website. The website is hosted separately on Cloudflare Pages; the assistant API runs as a Cloudflare Worker.
+NISCO AI is the guided business assistant embedded in the NISCO static website. The website is hosted separately on Cloudflare Pages. the assistant API runs as a Cloudflare Worker.
 
 ## Current capabilities
 
-- Supports English and Modern Standard Arabic responses; Arabic messages are rendered right-to-left in the website chat widget.
-- Explains NISCO's services: digital solutions, AI and automation, consulting, cloud and integration, digital marketing, and selected business services.
+- Supports English and Modern Standard Arabic responses. Arabic messages are rendered right-to-left in the website chat widget.
+- Explains NISCO's services — digital solutions, AI and automation, consulting, cloud and integration, digital marketing, and selected business services.
 - Gives approved India starting prices only:
-  - Business website: ₹15,000 onwards
-  - Business automation: ₹15,000 onwards
-  - AI chatbot: ₹10,000 onwards
-  - Website maintenance: ₹2,000/month onwards
-  - Automation support: ₹3,000/month onwards
-- Answers public location and contact questions: Chennai, India; nisco.in@outlook.com.
+  - Business website — ₹15,000 onwards
+  - Business automation — ₹15,000 onwards
+  - AI chatbot — ₹10,000 onwards
+  - Website maintenance — ₹2,000/month onwards
+  - Automation support — ₹3,000/month onwards
+- Answers public location and contact questions — Chennai, India. nisco.in@outlook.com.
 - Provides guided qualification for website, automation, AI chatbot, digital marketing, website maintenance and automation support.
 - Stores chat enquiries in Cloudflare D1 only after a contact method is supplied and the visitor explicitly consents. English and Arabic consent replies are recognised.
 - After explicit consent and successful D1 storage, sends a chatbot enquiry notification to nisco.in@outlook.com through Brevo when the required Brevo secrets are configured. If notification delivery fails, the saved enquiry remains recorded and the admin dashboard remains the source of truth.
@@ -46,12 +46,12 @@ Never commit secrets or put them in browser JavaScript.
 
 ## Configuration
 
-- Worker name: nisco-ai
-- Chat endpoint: https://nisco-ai.speedhome7852.workers.dev/chat
-- Website enquiry endpoint: https://nisco-ai.speedhome7852.workers.dev/enquiry
-- Allowed website origin: https://nisco-website.pages.dev
-- D1 database: nisco-ai-leads
-- D1 schema and migrations: migrations/
+- Worker name — nisco-ai
+- Chat endpoint — https://nisco-ai.speedhome7852.workers.dev/chat
+- Website enquiry endpoint — https://nisco-ai.speedhome7852.workers.dev/enquiry
+- Allowed website origin — https://nisco-website.pages.dev
+- D1 database — nisco-ai-leads
+- D1 schema and migrations — migrations/
 
 If the website origin changes, update ALLOWED_ORIGIN in wrangler.toml and redeploy the Worker. The frontend chat endpoint in assets/nisco-chat.js and public Worker URL in assets/nisco-india-config.js must match the deployed Worker.
 
@@ -64,16 +64,16 @@ npm test
 npx wrangler dev
 \`\`\`
 
-Tests use mocked Workers AI and D1 bindings; they do not contact production services or write real leads.
+Tests use mocked Workers AI and D1 bindings. they do not contact production services or write real leads.
 
 ## Lead privacy and handling
 
 - A chat lead is stored only after a visitor provides an email or phone number and explicitly agrees to share the enquiry with NISCO.
 - Declining consent must not create a lead record.
-- The visitor is told when an enquiry is successfully saved; failed writes must never be described as successful.
+- The visitor is told when an enquiry is successfully saved. failed writes must never be described as successful.
 - Website form enquiries require explicit consent and a valid email. Optional phone details are included in the notification and stored in D1.
 - Website form notifications are sent to nisco.in@outlook.com through Brevo after sender verification and API-key configuration.
-- Chatbot lead capture sends an email notification through Brevo when configured; no WhatsApp notification is sent. The notification is attempted only after explicit consent and successful database storage.
+- Chatbot lead capture sends an email notification through Brevo when configured. no WhatsApp notification is sent. The notification is attempted only after explicit consent and successful database storage.
 - Before collecting real visitor data, publish and maintain a privacy notice covering purpose, access, retention/deletion and contact rights. Restrict D1 access to authorised operators.
 
 ## Release verification

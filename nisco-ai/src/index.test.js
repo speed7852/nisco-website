@@ -208,7 +208,7 @@ test("website enquiry sends a transactional email and records the lead", async (
     assert.equal(sent.to[0].email, "nisco.in@outlook.com");
     assert.equal(sent.replyTo.email, "customer@example.com");
     assert.match(sent.textContent, /Need an enquiry chatbot/);
-    assert.match(sent.textContent, /Phone: \+91 98765 43210/);
+    assert.match(sent.textContent, /Phone — \+91 98765 43210/);
     assert.equal(h.inserts.length, 1);
     assert.equal(h.inserts[0].values[3], "customer@example.com");
     assert.equal(h.inserts[0].values[4], "+91 98765 43210");

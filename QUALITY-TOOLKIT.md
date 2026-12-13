@@ -3,10 +3,10 @@
 The repository includes an automated quality toolchain. These are installable development tools and workflows, not standalone AI-agent skills.
 
 ## Included
-- Playwright + Chromium: real-browser layout, mobile navigation and viewport regression tests.
-- axe-core via @axe-core/playwright: automated WCAG 2A/AA accessibility checks.
-- Lighthouse CI: live-site performance, accessibility, best-practices and SEO audits.
-- GitHub Actions: repeatable checks and stored browser screenshots/reports.
+- Playwright + Chromium — real-browser layout, mobile navigation and viewport regression tests.
+- axe-core via @axe-core/playwright — automated WCAG 2A/AA accessibility checks.
+- Lighthouse CI — live-site performance, accessibility, best-practices and SEO audits.
+- GitHub Actions — repeatable checks and stored browser screenshots/reports.
 - Existing Cloudflare Pages/Workers and D1 integration remains unchanged.
 
 ## Local use
