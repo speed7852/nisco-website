@@ -1,9 +1,9 @@
 name: Test NISCO India Website
 on:
   push:
-    branches: [main]
+    branches: [main, agentic-ai-staging]
     paths:
-      - "index.html"
+      - "index.html"\n      - "tools.html"\n      - "tools.css"\n      - "tools.js"\n      - "tests/tools.test.js"
       - "styles.css"
       - "script.js"
       - "assets/**"
@@ -36,10 +36,10 @@ jobs:
           node-version: 22
       - name: Run NISCO website regression tests
         run: |
-          node --check script.js
+          node --check script.js\n          node --check tools.js
           node --check assets/nisco-chat.js
           node --check assets/nisco-india-config.js
           node --check nisco-ai/src/index.js
           node --check zain-quran/app.js
           node --check zain-quran/sw.js
-          node --test tests/site.test.js tests/zain-quran.test.js nisco-ai/src/index.test.js
+          node --test tests/site.test.js tests/tools.test.js tests/zain-quran.test.js nisco-ai/src/index.test.js
