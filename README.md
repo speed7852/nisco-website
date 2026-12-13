@@ -29,7 +29,17 @@ Portfolio descriptions deliberately distinguish delivered work from concepts and
 
 The Cloudflare Pages Git integration/deployment status must be checked in the Cloudflare dashboard; a GitHub commit alone does not prove that the live website has deployed. The previous summit photograph remains in assets/nisco-hero.jpg as an unused legacy file; the homepage now references the Riyadh skyline image.
 
-## Free Tools resource centre\n\n- Public page: `/tools.html`, linked from the main navigation and footer.\n- Includes browser-side tax/VAT, profit margin, markup, project labour cost and freelancer hourly rate calculators.\n- Calculator values are processed locally in the visitor browser and are not sent to the NISCO lead database.\n- No advertising scripts are enabled by this feature branch. AdSense or other advertising must only be added after publisher approval, privacy/consent review, placement testing and explicit configuration; never click or encourage clicks on ads.\n- No income is generated merely by publishing calculators; traffic, advertiser eligibility and actual ad impressions are required.\n\n## Zain Quran PWA
+## Free Tools resource centre
+
+- Public page: `/tools.html`, linked from the main navigation and footer.
+- The resource centre contains 20 browser-side tools across business finance, project/PMO delivery, career productivity, SEO, social content and campaign tracking.
+- Tools include tax/VAT, profit margin, markup, project labour cost, hourly rate, break-even, loan EMI, take-home salary, working days, project finish date, team capacity, RAID entry, RAG status report, meeting minutes, CV keyword matching, SEO title preview, meta description checking, social caption drafting, UTM link building and a website launch checklist.
+- Calculator and generator inputs are processed locally in the visitor browser and are not sent to the NISCO lead database. Generated output is rendered as text.
+- Date tools exclude Saturdays and Sundays but do not account for public holidays. Financial and career outputs are general estimates and are not professional advice.
+- No advertising scripts, affiliate tracking or payment collection are enabled by this feature. AdSense and other monetisation must only be added after publisher approval, privacy/consent review, placement testing and explicit configuration; never click or encourage clicks on ads.
+- No income is generated merely by publishing tools; traffic, advertiser eligibility, ad impressions, affiliate conversions and product sales are required.
+
+## Zain Quran PWA
 
 A separate installable Quran companion is available at **/zain-quran/**. It is kept in its own directory and does not replace the NISCO homepage or the NISCO AI Worker.
 
