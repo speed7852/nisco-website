@@ -2,7 +2,9 @@
   "use strict";
   const byId = (id) => document.getElementById(id);
   const number = (id) => {
-    const value = Number(byId(id)?.value);
+    const raw = byId(id)?.value;
+    if (raw == null || raw.trim() === "") return NaN;
+    const value = Number(raw);
     return Number.isFinite(value) ? value : NaN;
   };
   const value = (id) => (byId(id)?.value || "").trim();
@@ -26,9 +28,9 @@
     const d = new Date(start);
     let added = 0;
     while (added < count) {
-      d.setUTCDate(d.getUTCDate()+1);
       const day = d.getUTCDay();
       if (day !== 0 && day !== 6) added++;
+      if (added < count) d.setUTCDate(d.getUTCDate()+1);
     }
     return d;
   };
