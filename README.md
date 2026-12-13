@@ -196,3 +196,7 @@ nisco-website/
     ├── package.json
     └── wrangler.toml
 \`\`\`
+
+## Writing and punctuation standard
+
+Use clear sentences and short headings in all visitor-facing content and project documentation. Avoid colons and semicolons in prose. Prefer commas, full stops or short headings. Keep punctuation required by HTML, CSS, JavaScript, JSON, URLs, YAML, SQL and configuration syntax unchanged.
