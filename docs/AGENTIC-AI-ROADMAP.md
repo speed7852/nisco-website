@@ -10,7 +10,7 @@ The repository contains a public NISCO AI Cloudflare Worker using Workers AI and
 Private NISCO Agent Console -> owner-authenticated Agent API -> orchestrator and policy engine -> Business Development, Project Management, Development, Marketing and Customer Support agents -> validated task plans and approval queue -> least-privilege tool adapters.
 
 ## Deployment boundary
-- Implementation branch: agentic-ai-staging.
+- Implementation branch — agentic-ai-staging.
 - Initial changes are limited to new nisco-ai/agentic modules and documentation.
 - Do not change the production Worker entry point, production D1 schema, production secrets, DNS, Pages settings or deployment workflow in this phase.
 - The existing deployment workflow deploys only from main. Do not merge this feature branch to main as a shortcut to test it.
