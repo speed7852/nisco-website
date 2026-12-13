@@ -3,7 +3,7 @@ export const NISCO_KNOWLEDGE_VERSION = "2026-11-11";
 const entries = [
   { id:"identity", keywords:/\b(about nisco|what is nisco|who are you|company|about your company)\b|من هي نيسكو|عن نيسكو|ما هي نيسكو/i,
     en:"NISCO is a Chennai, India-based business services and digital solutions provider. Its brand promise is “Built to Rise. Driven to Grow.”",
-    ar:"نيسكو شركة مقرها تشيناي في الهند، وتقدم خدمات الأعمال والحلول الرقمية. شعارها: «نبني لنرتقي، وندفعك نحو النمو»." },
+    ar:"نيسكو شركة مقرها تشيناي في الهند، وتقدم خدمات الأعمال والحلول الرقمية. شعارها «نبني لنرتقي، وندفعك نحو النمو»." },
   { id:"services", keywords:/\b(services|what do you do|what can you help|offerings)\b|الخدمات|ماذا تقدمون|ماذا تفعلون/i,
     en:"NISCO works across digital marketing, business websites, web apps and e-commerce, business process and workflow automation, reporting and Power BI, AI chatbots, and selected business/trading enquiries such as real-estate-related services and cattle-feed/livestock supplies, subject to availability and applicable authorisations.",
     ar:"تقدم نيسكو خدمات التسويق الرقمي، وتطوير مواقع الأعمال وتطبيقات الويب والتجارة الإلكترونية، وأتمتة العمليات وسير العمل والتقارير وPower BI، وروبوتات المحادثة بالذكاء الاصطناعي، إضافة إلى استفسارات مختارة عن خدمات الأعمال والتجارة مثل الخدمات المرتبطة بالعقارات ومستلزمات الأعلاف والثروة الحيوانية، وفق التوفر والتصاريح النظامية." },
