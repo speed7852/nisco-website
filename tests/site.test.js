@@ -93,7 +93,7 @@ test("consultation form preserves optional phone number end to end", () => {
   assert.match(html, /id="enquiry-phone" name="phone"/);
   assert.match(script, /phone: String\(values\.get\("phone"\) \|\| ""\)\.trim\(\)/);
   assert.match(worker, /const phone = typeof enquiry\.phone === "string" \? enquiry\.phone\.trim\(\) : ""/);
-  assert.match(worker, /"Phone: " \+ \(phone \|\| "Not provided"\)/);
+  assert.match(worker, /"Phone — " \+ \(phone \|\| "Not provided"\)/);
   assert.match(worker, /VALUES \(\?, \?, \?, \?, \?, 'email', \?, \?, '', 1, 'website-form'\)/);
 });
 
