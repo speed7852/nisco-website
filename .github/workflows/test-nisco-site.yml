@@ -3,7 +3,11 @@ on:
   push:
     branches: [main, agentic-ai-staging]
     paths:
-      - "index.html"\n      - "tools.html"\n      - "tools.css"\n      - "tools.js"\n      - "tests/tools.test.js"
+      - "index.html"
+      - "tools.html"
+      - "tools.css"
+      - "tools.js"
+      - "tests/tools.test.js"
       - "styles.css"
       - "script.js"
       - "assets/**"
@@ -16,6 +20,10 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "tools.html"
+      - "tools.css"
+      - "tools.js"
+      - "tests/tools.test.js"
       - "styles.css"
       - "script.js"
       - "assets/**"
@@ -36,7 +44,8 @@ jobs:
           node-version: 22
       - name: Run NISCO website regression tests
         run: |
-          node --check script.js\n          node --check tools.js
+          node --check script.js
+          node --check tools.js
           node --check assets/nisco-chat.js
           node --check assets/nisco-india-config.js
           node --check nisco-ai/src/index.js
