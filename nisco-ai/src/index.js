@@ -1,6 +1,6 @@
 import { handleMcp } from "./mcp.js";
 import { lookupNiscoKnowledge } from "./knowledge.js";
-const SYSTEM_PROMPT = `Language policy:
+const SYSTEM_PROMPT = `Language policy
 - Support English and Modern Standard Arabic. Detect the latest user message language and reply in that language unless the visitor asks otherwise.
 - For Arabic, use clear professional Modern Standard Arabic. Preserve NISCO facts and approved prices exactly, and identify prices as Indian rupees (INR), not Saudi riyals.
 - Never translate or alter the public email nisco.in@outlook.com.
@@ -162,7 +162,7 @@ function getBusinessInfoReply(message) {
     if (/chatbot|ai assistant/.test(lower)) return "NISCO AI chatbot setup starts from ₹10,000. The final price depends on the FAQ content, enquiry flow, integrations and deployment requirements.";
     if (/automation|power bi|dashboard|workflow/.test(lower)) return "Business automation starts from ₹15,000. The final price depends on the process, integrations, reporting and complexity.";
     if (/website|web site|online store|ecommerce|e-commerce/.test(lower)) return "A NISCO business website starts from ₹15,000. The listed package covers a responsive website of up to five core pages, contact/enquiry links, basic on-page SEO setup, deployment and handover. Final scope is confirmed in a written quotation.";
-    return "NISCO's indicative India starting prices are: business website ₹15,000; business automation ₹15,000; AI chatbot ₹10,000; website maintenance ₹2,000/month; and automation support ₹3,000/month. Digital marketing and other business services are quoted after understanding the requirement. These are starting prices, not fixed quotations. Domain, hosting, paid licences, third-party subscriptions, taxes and advertising spend are excluded unless stated in the quotation.";
+    return "NISCO's indicative India starting prices are listed below. Business website ₹15,000, business automation ₹15,000, AI chatbot ₹10,000, website maintenance ₹2,000/month, and automation support ₹3,000/month. Digital marketing and other business services are quoted after understanding the requirement. These are starting prices, not fixed quotations. Domain, hosting, paid licences, third-party subscriptions, taxes and advertising spend are excluded unless stated in the quotation.";
   }
   if (/\b(contact|whatsapp|phone number|email address|speak to someone|human|call you)\b/.test(lower)) {
     return "You can contact NISCO in Chennai, India at nisco.in@outlook.com. If you would like the team to review a specific requirement, I can help prepare an enquiry.";
@@ -187,7 +187,7 @@ function scoreLead(service, summary, timeline) {
 
 async function notifyChatLead(args, leadId, score, env) {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER_EMAIL) return false;
-  const details = ['A new consented enquiry was captured by NISCO AI.', 'Lead ID: ' + leadId, 'Priority: ' + score.priority + ' (' + score.score + '/100)', 'Service: ' + String(args.service).slice(0, 120), 'Name: ' + String(args.name || 'Not provided').slice(0, 120), 'Email: ' + String(args.email || 'Not provided').slice(0, 254), 'Phone: ' + String(args.phone || 'Not provided').slice(0, 40), 'Requirement: ' + String(args.summary).slice(0, 2000), 'Timeline: ' + String(args.timeline || 'Not provided').slice(0, 160)].join('\n');
+  const details = ['A new consented enquiry was captured by NISCO AI.', 'Lead ID — ' + leadId, 'Priority — ' + score.priority + ' (' + score.score + '/100)', 'Service — ' + String(args.service).slice(0, 120), 'Name — ' + String(args.name || 'Not provided').slice(0, 120), 'Email — ' + String(args.email || 'Not provided').slice(0, 254), 'Phone — ' + String(args.phone || 'Not provided').slice(0, 40), 'Requirement — ' + String(args.summary).slice(0, 2000), 'Timeline — ' + String(args.timeline || 'Not provided').slice(0, 160)].join('\n');
   try {
     const response = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { accept: 'application/json', 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ sender: { name: 'NISCO AI', email: env.BREVO_SENDER_EMAIL }, to: [{ email: 'nisco.in@outlook.com', name: 'NISCO' }], subject: '[NISCO AI] ' + score.priority.toUpperCase() + ' enquiry — ' + String(args.service).slice(0, 80), textContent: details }) });
     if (!response.ok) { console.error('NISCO chat lead notification failed', response.status); return false; }
@@ -271,17 +271,17 @@ export default {
       const details = [
         "A new enquiry has been submitted through the NISCO website.",
         "",
-        "Name: " + name,
-        "Customer email: " + customerEmail,
-        "Phone: " + (phone || "Not provided"),
-        "Business: " + (business || "Not provided"),
-        "Service: " + service,
-        "Budget: " + (budget || "Not provided"),
+        "Name — " + name,
+        "Customer email — " + customerEmail,
+        "Phone — " + (phone || "Not provided"),
+        "Business — " + (business || "Not provided"),
+        "Service — " + service,
+        "Budget — " + (budget || "Not provided"),
         "",
-        "Requirement:",
+        "Requirement",
         requirement,
         "",
-        "Source: NISCO website consultation form"
+        "Source — NISCO website consultation form"
       ].join("\n");
       try {
         const mailResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -308,7 +308,7 @@ export default {
           "INSERT INTO leads (id, created_at, name, email, phone, preferred_contact, service, summary, timeline, consent, source) VALUES (?, ?, ?, ?, ?, 'email', ?, ?, '', 1, 'website-form')"
         ).bind(
           crypto.randomUUID(), new Date().toISOString(), name, customerEmail, phone,
-          service, ("Business: " + business + " | Budget: " + budget + " | " + requirement).slice(0, 2000)
+          service, ("Business — " + business + " | Budget — " + budget + " | " + requirement).slice(0, 2000)
         ).run();
         return json({ success: true, message_id: messageId }, 200, allowed);
       } catch (error) {
