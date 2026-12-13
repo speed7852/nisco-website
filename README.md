@@ -12,7 +12,7 @@ The current homepage is the premium India–Saudi Arabia corporate version. Its 
 4. Capability strip (markets, end-to-end delivery, practical solutions)
 5. Portfolio examples for Al Jawdah, Zafari Academy, and NISCO AI
 6. NISCO approach
-7. Consultation form and NISCO AI chat assistant
+7. Free Tools resource centre (tax, margin, markup, project cost and hourly rate calculators)\n8. Consultation form and NISCO AI chat assistant
 
 Portfolio descriptions deliberately distinguish delivered work from concepts and in-house demonstrations. Do not add invented client counts, project metrics, testimonials, endorsements, or performance claims.
 
@@ -29,7 +29,7 @@ Portfolio descriptions deliberately distinguish delivered work from concepts and
 
 The Cloudflare Pages Git integration/deployment status must be checked in the Cloudflare dashboard; a GitHub commit alone does not prove that the live website has deployed. The previous summit photograph remains in assets/nisco-hero.jpg as an unused legacy file; the homepage now references the Riyadh skyline image.
 
-## Zain Quran PWA
+## Free Tools resource centre\n\n- Public page: `/tools.html`, linked from the main navigation and footer.\n- Includes browser-side tax/VAT, profit margin, markup, project labour cost and freelancer hourly rate calculators.\n- Calculator values are processed locally in the visitor browser and are not sent to the NISCO lead database.\n- No advertising scripts are enabled by this feature branch. AdSense or other advertising must only be added after publisher approval, privacy/consent review, placement testing and explicit configuration; never click or encourage clicks on ads.\n- No income is generated merely by publishing calculators; traffic, advertiser eligibility and actual ad impressions are required.\n\n## Zain Quran PWA
 
 A separate installable Quran companion is available at **/zain-quran/**. It is kept in its own directory and does not replace the NISCO homepage or the NISCO AI Worker.
 
