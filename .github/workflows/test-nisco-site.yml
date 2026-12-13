@@ -1,7 +1,7 @@
 name: Test NISCO India Website
 on:
   push:
-    branches: [main]
+    branches: [main, agentic-ai-staging]
     paths:
       - "index.html"\n      - "tools.html"\n      - "tools.css"\n      - "tools.js"\n      - "tests/tools.test.js"
       - "styles.css"
