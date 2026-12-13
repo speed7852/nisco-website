@@ -21,7 +21,7 @@
           const tax = mode === "add" ? amount * rate / 100 : amount * rate / (100 + rate);
           const base = mode === "add" ? amount : amount - tax;
           const total = mode === "add" ? amount + tax : amount;
-          return show("tax-result", `Tax: ${money(tax)} · ${mode === "add" ? "Total including tax" : "Tax-exclusive amount"}: ${money(total)}${mode === "extract" ? ` · Net: ${money(base)}` : ""}`);
+          return show("tax-result", mode === "add" ? `Tax: ${money(tax)} · Total including tax: ${money(total)}` : `Tax included: ${money(tax)} · Net amount: ${money(base)} · Gross amount: ${money(total)}`);
         }
         case "margin": {
           const cost = number("margin-cost"), price = number("margin-price");
