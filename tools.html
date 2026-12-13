@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182a">
+  <meta name="description" content="Free business calculators from NISCO: calculate tax, profit margin, markup, project costs and hourly rates. Simple tools for business owners and professionals.">
+  <link rel="canonical" href="https://nisco-website.pages.dev/tools.html">
+  <meta property="og:title" content="Free Business Tools & Calculators | NISCO">
+  <meta property="og:description" content="Practical, free business calculators for planning, pricing and project delivery.">
+  <title>Free Business Tools & Calculators | NISCO</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="tools.css">
+  <script src="tools.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NISCO Free Business Tools","description":"Free business calculators for tax, margin, markup, project cost and hourly rate planning.","isPartOf":{"@type":"WebSite","name":"NISCO","url":"https://nisco-website.pages.dev/"}}</script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html" aria-label="NISCO home"><span class="brand-mark">N</span><span>NISCO</span></a><nav aria-label="Main navigation"><a href="index.html#services">Services</a><a class="current" href="tools.html">Free Tools</a><a href="index.html#portfolio">Our Work</a><a class="nav-cta" href="index.html#consultation">Talk to NISCO <span>→</span></a></nav></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">NISCO RESOURCE CENTRE · FREE TO USE</div>
+    <h1>Useful tools for<br><span>better business decisions.</span></h1>
+    <p>Practical calculators for business owners, freelancers and project professionals. No sign-up. No cost. Just useful answers.</p>
+    <a class="hero-link" href="#calculators">Explore the calculators <span>↓</span></a>
+  </section>
+  <section class="tools-wrap" id="calculators">
+    <div class="section-head"><div><div class="eyebrow">THE TOOLKIT</div><h2>Free business calculators</h2></div><p>Enter your numbers to get an instant estimate. Results are calculated in your browser; the values you enter are not sent to NISCO.</p></div>
+    <div class="tool-grid">
+      <article class="tool-card"><div class="tool-icon">%</div><div class="tool-tag">PRICING & TAX</div><h3>Tax / VAT calculator</h3><p>Add tax to a price or extract the tax portion from a tax-inclusive amount.</p><label for="tax-mode">Calculation</label><select id="tax-mode"><option value="add">Add tax to net amount</option><option value="extract">Extract tax from gross amount</option></select><label for="tax-amount">Amount</label><input id="tax-amount" type="number" min="0" step="0.01" placeholder="e.g. 1,000"><label for="tax-rate">Tax rate (%)</label><input id="tax-rate" type="number" min="0" max="100" step="0.01" value="15"><button class="calculate" data-calc="tax">Calculate</button><output id="tax-result" aria-live="polite">Your result will appear here.</output></article>
+      <article class="tool-card"><div class="tool-icon">↗</div><div class="tool-tag">BUSINESS FINANCE</div><h3>Profit margin calculator</h3><p>Understand how much profit remains from your selling price.</p><label for="margin-cost">Cost</label><input id="margin-cost" type="number" min="0" step="0.01" placeholder="e.g. 600"><label for="margin-price">Selling price</label><input id="margin-price" type="number" min="0" step="0.01" placeholder="e.g. 1,000"><button class="calculate" data-calc="margin">Calculate</button><output id="margin-result" aria-live="polite">Your result will appear here.</output></article>
+      <article class="tool-card"><div class="tool-icon">＋</div><div class="tool-tag">PRODUCT PRICING</div><h3>Markup calculator</h3><p>Calculate a selling price using your cost and desired markup percentage.</p><label for="markup-cost">Product or service cost</label><input id="markup-cost" type="number" min="0" step="0.01" placeholder="e.g. 500"><label for="markup-rate">Markup (%)</label><input id="markup-rate" type="number" min="0" step="0.01" placeholder="e.g. 30"><button class="calculate" data-calc="markup">Calculate</button><output id="markup-result" aria-live="polite">Your result will appear here.</output></article>
+      <article class="tool-card"><div class="tool-icon">◷</div><div class="tool-tag">PROJECT DELIVERY</div><h3>Project cost estimator</h3><p>Estimate labour cost from team size, hours and hourly cost.</p><label for="project-people">Team members</label><input id="project-people" type="number" min="1" step="1" value="2"><label for="project-hours">Hours per person</label><input id="project-hours" type="number" min="0" step="0.5" placeholder="e.g. 20"><label for="project-rate">Cost per hour</label><input id="project-rate" type="number" min="0" step="0.01" placeholder="e.g. 75"><button class="calculate" data-calc="project">Calculate</button><output id="project-result" aria-live="polite">Your result will appear here.</output></article>
+      <article class="tool-card"><div class="tool-icon">⌁</div><div class="tool-tag">FREELANCER PLANNING</div><h3>Hourly rate calculator</h3><p>Estimate the hourly rate needed to reach your income target.</p><label for="rate-income">Target monthly income</label><input id="rate-income" type="number" min="0" step="0.01" placeholder="e.g. 8,000"><label for="rate-hours">Billable hours per month</label><input id="rate-hours" type="number" min="0.1" step="0.5" placeholder="e.g. 100"><button class="calculate" data-calc="rate">Calculate</button><output id="rate-result" aria-live="polite">Your result will appear here.</output></article>
+      <article class="tool-card resource-card"><div class="tool-icon">✦</div><div class="tool-tag">NEED A HAND?</div><h3>Turn numbers into a plan.</h3><p>Need a reporting dashboard, automated spreadsheet or project delivery toolkit? NISCO can help you turn manual work into a practical digital solution.</p><a class="calculate link-button" href="index.html#consultation">Discuss a business solution <span>→</span></a></article>
+    </div>
+    <div class="tool-disclaimer">These calculators provide general estimates for planning purposes only. They are not tax, accounting, legal or investment advice. Confirm applicable rates and figures with a qualified professional before making financial decisions.</div>
+  </section>
+  <section class="cta-band"><div><div class="eyebrow">NEED SOMETHING MORE?</div><h2>Build smarter ways to work.</h2><p>Explore NISCO's digital solutions, automation and business transformation services.</p></div><a href="index.html#services">Explore NISCO services <span>→</span></a></section>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NISCO</span></a><div><a href="index.html#services">Services</a><a href="tools.html">Free Tools</a><a href="privacy-policy.html">Privacy</a><a href="index.html#consultation">Contact</a></div><small>© <span id="year"></span> NISCO. Built to Rise. Driven to Grow.</small></footer>
+</body>
+</html>
