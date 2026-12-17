@@ -104,8 +104,11 @@ https://www.olx.in/item/cars-c84-used-ford-endeavour-in-ganapathi-coimbatore-iid
 2016 Chennai Iyappanthangal — ₹17L — 1,20,000 km
 https://www.olx.in/item/cars-c84-used-ford-endeavour-in-iyappanthangal-evp-park-avenue-chennai-iid-1852090004/
 
-2017 Coimbatore Kovaipudur — ₹12.70L — 2,07,000 km
-https://www.cars24.com/buy-used-ford-endeavour-2017-cars-coimbatore-13789909717/
+2016 Madurai KK Nagar — ₹16.50L — 1,11,000 km (owner)
+https://www.carwale.com/used/madurai/ford-endeavour/kvistsms/
+
+2017 Chennai Alwarpet — ₹23.50L — 88,200 km (dealer)
+https://www.carwale.com/used/chennai/ford-endeavour/z4mz7v69/
 
 Other candidate leads are shown on the page. Verify every advertisement, availability, engine and 4WD before visiting.`
   }
