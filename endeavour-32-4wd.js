@@ -4,6 +4,41 @@
   const ids = Array.from({ length: 14 }, (_, index) => index + 1)
   const apiBase = "https://nisco-ai.speedhome7852.workers.dev/vehicle-comments"
   const commentsCache = new Map()
+  const shortlistKey = "nisco-endeavour-shortlist-v1"
+  const selectedVehicles = new Set()
+
+  function updateShortlistUI() {
+    document.querySelectorAll("[data-shortlist]").forEach(button => {
+      const id = Number(button.dataset.shortlist)
+      const selected = selectedVehicles.has(id)
+      button.setAttribute("aria-pressed", String(selected))
+      button.textContent = selected ? "✓ Added to shortlist" : "＋ Add to shortlist"
+    })
+    const count = document.getElementById("shortlist-count")
+    if (count) count.textContent = selectedVehicles.size + (selectedVehicles.size === 1 ? " vehicle selected" : " vehicles selected")
+  }
+
+  function loadShortlist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(shortlistKey) || "[]")
+      saved.forEach(id => { if (Number.isInteger(id) && id >= 1 && id <= 14) selectedVehicles.add(id) })
+    } catch (_) {}
+    updateShortlistUI()
+  }
+
+  function selectedShortlistText() {
+    if (!selectedVehicles.size) return ""
+    return Array.from(selectedVehicles).sort((a, b) => a - b).map(id => {
+      const card = document.querySelector('[data-shortlist="' + id + '"]')?.closest(".car")
+      if (!card) return ""
+      const title = card.querySelector("h2")?.textContent.trim() || "Vehicle " + id
+      const place = card.querySelector(".place")?.textContent.trim() || ""
+      const price = card.querySelector(".price")?.textContent.trim() || ""
+      const facts = Array.from(card.querySelectorAll(".facts span")).map(item => item.textContent.trim()).join(" | ")
+      const link = card.querySelector(".links a")?.href || ""
+      return [title, place, price, facts, link].filter(Boolean).join("\\n")
+    }).filter(Boolean).join("\\n\\n")
+  }
 
   function setStatus(id, message) {
     const status = document.getElementById("saved" + id)
@@ -151,16 +186,31 @@ Other candidate leads are shown on the page. Verify every advertisement, availab
   document.addEventListener("click", event => {
     const target = event.target.closest("button")
     if (!target) return
+    if (target.dataset.shortlist) {
+      const id = Number(target.dataset.shortlist)
+      if (selectedVehicles.has(id)) selectedVehicles.delete(id)
+      else selectedVehicles.add(id)
+      try { localStorage.setItem(shortlistKey, JSON.stringify(Array.from(selectedVehicles))) } catch (_) {}
+      updateShortlistUI()
+    }
     if (target.dataset.saveNote) postComment(Number(target.dataset.saveNote))
     if (target.dataset.copyNote) copyText(readNote(Number(target.dataset.copyNote)), "Comment copied")
     if (target.dataset.action === "share") {
       const message = "Please review this Ford Endeavour 3.2L 4WD shortlist on NISCO: " + window.location.href
       window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener")
     }
-    if (target.dataset.action === "copy-list") copyText(shortlistText(), "Shortlist copied. Paste it into WhatsApp.")
+    if (target.dataset.action === "copy-list") {
+      const value = selectedShortlistText()
+      if (!value) {
+        window.alert("Select at least one vehicle using Add to shortlist.")
+        return
+      }
+      copyText("My selected Ford Endeavour vehicles\\n\\n" + value, "Selected vehicles copied. Paste them into WhatsApp.")
+    }
     if (target.dataset.action === "export") exportNotes()
     if (target.dataset.action === "print") window.print()
   })
 
+  loadShortlist()
   ids.forEach(loadComments)
 })()
