@@ -35,3 +35,10 @@ namespace_id = "2026111002"
 
 [triggers]
 crons = ["17 2 * * *"]
+
+[[ratelimits]]
+name = "VEHICLE_COMMENT_RATE_LIMITER"
+namespace_id = "2026121701"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
