@@ -36,7 +36,7 @@
       const price = card.querySelector(".price")?.textContent.trim() || ""
       const facts = Array.from(card.querySelectorAll(".facts span")).map(item => item.textContent.trim()).join(" | ")
       const link = card.querySelector(".links a")?.href || ""
-      return [title, place, price, facts, link].filter(Boolean).join("\\n")
+      return ["LISTING #" + String(id).padStart(2, "0"), title, place, price, facts, link].filter(Boolean).join("\\n")
     }).filter(Boolean).join("\\n\\n")
   }
 
