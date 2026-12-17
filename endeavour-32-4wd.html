@@ -50,7 +50,34 @@ footer{text-align:center;color:#8190a0;font-size:11px;padding:15px}
 <script>
 const ids=[1,2,3,4,5,6,7,8,9,10,11,12,13,14],storeKey='nisco_endeavour32_notes_v1';
 function load(){ids.forEach(i=>{const t=document.getElementById('note'+i);t.value=localStorage.getItem(storeKey+'_'+i)||'';t.addEventListener('input',()=>{localStorage.setItem(storeKey+'_'+i,t.value);document.getElementById('saved'+i).textContent='Saved on this device'});});}
-function listText(){return 'Ford Endeavour 3.2L 4WD shortlist — Tamil Nadu\n\n2016 Chennai Anna Nagar — ₹19.50L — 80,000 km\nhttps://www.olx.in/item/cars-c84-used-ford-endeavour-in-anna-nagar-chennai-iid-1863700950\n\n2017 Erode Rangampalaiyam — ₹19.40L — 71,300 km\nhttps://www.olx.in/item/cars-c84-used-ford-endeavour-in-rangampalaiyam-erode-iid-1854941673\n\n2017 Coimbatore Ganapathi — ₹18.99L — 1,01,000 km\nhttps://www.olx.in/item/cars-c84-used-ford-endeavour-in-ganapathi-coimbatore-iid-1855147365\n\n2016 Chennai Iyappanthangal — ₹17L — 1,20,000 km\nhttps://www.olx.in/item/cars-c84-used-ford-endeavour-in-iyappanthangal-evp-park-avenue-chennai-iid-1852090004\n\n2017 Coimbatore Kovaipudur — ₹12.70L — 2,07,000 km\nhttps://www.cars24.com/buy-used-ford-endeavour-2017-cars-coimbatore-13789909717/\n\nOpen each ad to view seller photos. Check availability and confirm exact 3.2L 4WD variant.';}
+function listText(){return `Ford Endeavour 3.2L 4WD shortlist — Tamil Nadu
+
+2016 Chennai Anna Nagar — ₹19.50L — 80,000 km
+https://www.olx.in/item/cars-c84-used-ford-endeavour-in-anna-nagar-chennai-iid-1863700950
+
+2017 Erode Rangampalaiyam — ₹19.40L — 71,300 km
+https://www.olx.in/item/cars-c84-used-ford-endeavour-in-rangampalaiyam-erode-iid-1854941673
+
+2017 Coimbatore Ganapathi — ₹18.99L — 1,01,000 km
+https://www.olx.in/item/cars-c84-used-ford-endeavour-in-ganapathi-coimbatore-iid-1855147365
+
+2016 Chennai Iyappanthangal — ₹17L — 1,20,000 km
+https://www.olx.in/item/cars-c84-used-ford-endeavour-in-iyappanthangal-evp-park-avenue-chennai-iid-1852090004
+
+2017 Coimbatore Kovaipudur — ₹12.70L — 2,07,000 km
+https://www.cars24.com/buy-used-ford-endeavour-2017-cars-coimbatore-13789909717/
+
+2016 Coimbatore Gandhipuram — ₹18.50L — 1,36,000 km (OLX search result)
+2016 Coimbatore Old City — ₹22L — 1,05,000 km (OLX search result)
+2017 Salem East — ₹16.75L — 1,35,000 km (OLX search result)
+2018 Salem Kondanampatty — ₹17.90L — 1,70,000 km (OLX search result)
+2016 Tiruppur — ₹21.50L — 72,000 km
+2017 Tiruppur — ₹16.99L — 1,97,000 km (OLX search result)
+2016 Madurai KK Nagar — ₹16.50L — 1,11,000 km (CarTrade inventory)
+2017 Chennai Alwarpet — ₹23.50L — 88,200 km (CarTrade inventory)
+2019 Chennai Navalur — ₹21L — 53,500 km (CarTrade inventory)
+
+Search-result leads may not have direct ad links. Confirm availability, 3.2L engine and 4WD before visiting.`}
 function sharePage(){const u=location.href;const msg='Please review this Ford Endeavour 3.2L 4WD shortlist on NISCO: '+u;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
 async function copyList(){try{await navigator.clipboard.writeText(listText());alert('Shortlist copied. Paste it into WhatsApp.')}catch(e){prompt('Copy shortlist:',listText())}}
 function copyNote(i){const txt=document.getElementById('note'+i).value;try{navigator.clipboard.writeText(txt);alert('Comment copied')}catch(e){prompt('Copy comment:',txt)}}
