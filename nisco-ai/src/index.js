@@ -103,7 +103,7 @@ function json(data, status, origin) {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
       "Access-Control-Allow-Origin": origin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Authorization",
       "Vary": "Origin"
     }
@@ -235,10 +235,33 @@ export default {
     const origin=request.headers.get("Origin")||"",allowed=env.ALLOWED_ORIGIN||"https://nisco-website.pages.dev";
     if(origin&&origin!==allowed)return new Response("Origin not allowed",{status:403});
     if(!origin&&pathname!=="/admin/delete-lead")return new Response("Origin required",{status:403});
-    if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":allowed,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Max-Age":"86400","Vary":"Origin"}});
-    if(request.method!=="POST"||!["/chat","/enquiry","/admin/delete-lead"].includes(pathname))return json({error:"Not found"},404,allowed);
+    if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":allowed,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Max-Age":"86400","Vary":"Origin"}});
+    if(pathname==="/vehicle-comments"&&request.method==="GET"){
+      if(!env.DB)return json({error:"Comment storage is not configured yet."},503,allowed);
+      const vehicleId=Number(url.searchParams.get("vehicle_id"));
+      if(!Number.isInteger(vehicleId)||vehicleId<1||vehicleId>14)return json({error:"A valid vehicle_id is required."},400,allowed);
+      const rows=await env.DB.prepare("SELECT id, vehicle_id, author, comment, created_at FROM vehicle_comments WHERE vehicle_id=? ORDER BY created_at ASC LIMIT 200").bind(vehicleId).all();
+      return json({comments:rows.results||[]},200,allowed);
+    }
+    if(request.method!=="POST"||!["/chat","/enquiry","/admin/delete-lead","/vehicle-comments"].includes(pathname))return json({error:"Not found"},404,allowed);
     if(!env.DB)return json({error:"Enquiry storage is not configured yet."},503,allowed);
     if(pathname==="/admin/delete-lead"){if(!env.ADMIN_API_TOKEN)return json({error:"Administrative deletion is not configured."},503,allowed);const auth=request.headers.get("Authorization")||"";if(!auth.startsWith("Bearer ")||auth.slice(7)!==env.ADMIN_API_TOKEN)return json({error:"Unauthorized."},401,allowed);const parsed=await readJsonLimited(request,1024);if(parsed.error)return json({error:parsed.error},parsed.status,allowed);const id=typeof parsed.data?.lead_id==="string"?parsed.data.lead_id.trim():"";if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"A valid lead_id is required."},400,allowed);const deleted=await env.DB.prepare("DELETE FROM leads WHERE id=?").bind(id).run();if(deleted.meta?.changes===1)await env.DB.prepare("INSERT INTO security_audit_log (created_at,action) VALUES (?, 'admin-lead-deleted')").bind(new Date().toISOString()).run();return json({success:true,deleted:deleted.meta?.changes===1},200,allowed)}
+    if(pathname==="/vehicle-comments"){
+      if(!env.VEHICLE_COMMENT_RATE_LIMITER)return json({error:"Comment protection is not configured yet."},503,allowed);
+      const {success:withinCommentLimit}=await env.VEHICLE_COMMENT_RATE_LIMITER.limit({key:request.headers.get("CF-Connecting-IP")||"unknown"});
+      if(!withinCommentLimit)return json({error:"Too many comments. Please wait a minute and try again."},429,allowed);
+      if(!(request.headers.get("Content-Type")||"").toLowerCase().includes("application/json"))return json({error:"Content-Type must be application/json."},415,allowed);
+      const parsed=await readJsonLimited(request,3000);
+      if(parsed.error)return json({error:parsed.error},parsed.status,allowed);
+      const body=parsed.data||{},vehicleId=Number(body.vehicle_id);
+      const author=typeof body.author==="string"?body.author.trim().slice(0,60):"";
+      const comment=typeof body.comment==="string"?body.comment.trim():"";
+      if(!Number.isInteger(vehicleId)||vehicleId<1||vehicleId>14)return json({error:"A valid vehicle is required."},400,allowed);
+      if(!comment||comment.length>2000)return json({error:"Comment must be between 1 and 2000 characters."},400,allowed);
+      const id=crypto.randomUUID(),createdAt=new Date().toISOString();
+      await env.DB.prepare("INSERT INTO vehicle_comments (id, vehicle_id, author, comment, created_at) VALUES (?, ?, ?, ?, ?)").bind(id,vehicleId,author||"Guest",comment,createdAt).run();
+      return json({success:true,comment:{id,vehicle_id:vehicleId,author:author||"Guest",comment,created_at:createdAt}},201,allowed);
+    }
     const limiter = pathname === "/enquiry" ? env.ENQUIRY_RATE_LIMITER : env.CHAT_RATE_LIMITER;
     if (!limiter) return json({ error: "Request protection is not configured yet." }, 503, allowed);
     const clientKey = request.headers.get("CF-Connecting-IP") || "unknown";
