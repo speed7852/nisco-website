@@ -1,5 +1,5 @@
 -- Comments and shortlists for standalone shortlist pages (for example the
--- Claude version at /endeavour-tamil-nadu). Items are keyed by a stable
+-- List 2 page at /endeavour-claude/). Items are keyed by a stable
 -- listing id, so cars can be added, removed or reordered without moving
 -- comments. The vehicle_comments table is unchanged.
 CREATE TABLE IF NOT EXISTS page_comments (

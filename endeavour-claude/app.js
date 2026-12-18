@@ -1,9 +1,9 @@
 (() => {
   "use strict"
 
-  // Claude version of the Endeavour shortlist. Comments and shortlists are
-  // stored by the nisco-ai worker under page "endeavour-tn", keyed by each
-  // listing's CarWale id, separately from the ChatGPT version's comments.
+  // List 2: Endeavour 4x4 shortlist. Comments and shortlists are stored by
+  // the nisco-ai worker under page "endeavour-tn" (page_comments and
+  // page_shortlists tables), keyed by each listing's CarWale id.
   const API = "https://nisco-ai.speedhome7852.workers.dev"
   const PAGE = "endeavour-tn"
   const PAGE_URL = "https://nisco-website.pages.dev/endeavour-claude/"
