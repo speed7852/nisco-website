@@ -12,7 +12,7 @@
       const id = Number(button.dataset.shortlist)
       const selected = selectedVehicles.has(id)
       button.setAttribute("aria-pressed", String(selected))
-      button.textContent = selected ? "✓ Added to shortlist" : "＋ Add to shortlist"
+      button.textContent = selected ? "✕ Remove from shortlist" : "＋ Add to shortlist"
     })
     const count = document.getElementById("shortlist-count")
     if (count) count.textContent = selectedVehicles.size + (selectedVehicles.size === 1 ? " vehicle selected" : " vehicles selected")
