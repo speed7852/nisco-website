@@ -13,6 +13,12 @@
       const selected = selectedVehicles.has(id)
       button.setAttribute("aria-pressed", String(selected))
       button.textContent = selected ? "✕ Remove from shortlist" : "＋ Add to shortlist"
+      const rank = document.getElementById("selection-rank-" + id)
+      if (rank) {
+        const order = Array.from(selectedVehicles).indexOf(id)
+        rank.hidden = !selected
+        rank.textContent = selected ? "✓ SELECTED · LIST " + (order + 1) : ""
+      }
     })
     const count = document.getElementById("shortlist-count")
     if (count) count.textContent = selectedVehicles.size + (selectedVehicles.size === 1 ? " vehicle selected" : " vehicles selected")
