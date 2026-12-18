@@ -6,7 +6,7 @@
   // page_shortlists tables), keyed by each listing's CarWale id.
   const API = "https://nisco-ai.speedhome7852.workers.dev"
   const PAGE = "endeavour-tn"
-  const PAGE_URL = "https://nisco-website.pages.dev/endeavour-claude/"
+  const PAGE_URL = "https://nisco-website.pages.dev/endeavour-list-2/"
   const KEY_DEVICE = "nisco-device-id"
   const KEY_NAME = "nisco-name"
   const KEY_MINE = "nisco-endeavour-tn-shortlist"
