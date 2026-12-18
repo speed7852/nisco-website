@@ -10,6 +10,7 @@
   const KEY_DEVICE = "nisco-device-id"
   const KEY_NAME = "nisco-name"
   const KEY_MINE = "nisco-endeavour-tn-shortlist"
+  const KEY_PENDING = "nisco-endeavour-tn-pending"
 
   const $ = id => document.getElementById(id)
   const cards = Array.from(document.querySelectorAll("article.car"))
@@ -42,6 +43,10 @@
   let mine = new Set()
   try { mine = new Set(JSON.parse(store(KEY_MINE) || "[]").filter(item => byItem.has(item))) } catch (error) { mine = new Set() }
   const saveMine = () => store(KEY_MINE, JSON.stringify(Array.from(mine)))
+  // Shortlist changes the server has not confirmed yet: item -> true/false.
+  let pending = {}
+  try { pending = JSON.parse(store(KEY_PENDING) || "{}") || {} } catch (error) { pending = {} }
+  const savePending = () => store(KEY_PENDING, JSON.stringify(pending))
 
   const nameField = $("myname")
   nameField.value = store(KEY_NAME) || ""
@@ -81,13 +86,22 @@
     const on = mine.has(item)
     const star = card.querySelector("[data-star]")
     star.setAttribute("aria-pressed", String(on))
-    star.textContent = on ? "★ Shortlisted" : "☆ Shortlist"
+    star.textContent = on ? "★ Shortlisted · tap to remove" : "☆ Shortlist"
+    star.setAttribute("aria-label", on ? "Remove #" + card.dataset.num + " from your shortlist" : "Add #" + card.dataset.num + " to your shortlist")
     card.classList.toggle("mine", on)
 
     const names = picks.get(item) || []
-    $("who-" + item).textContent = names.length
-      ? "Shortlisted by " + names.length + ": " + names.slice(0, 4).join(", ") + (names.length > 4 ? " and " + (names.length - 4) + " more" : "")
-      : ""
+    let who = ""
+    if (names.length) {
+      const named = Array.from(new Set(names.filter(n => n && n !== "Guest")))
+      const guests = names.filter(n => !n || n === "Guest").length
+      const parts = named.slice(0, 4)
+      if (named.length > 4) parts.push((named.length - 4) + " more")
+      if (guests) parts.push(guests + (guests === 1 ? " guest" : " guests"))
+      who = "Shortlisted by " + names.length + ": " + (parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts[0])
+    }
+    if (item in pending) who = (who ? who + " · " : "") + (pending[item] ? "Saved on your phone; not shared with others yet" : "Removed on your phone; not updated for others yet")
+    $("who-" + item).textContent = who
 
     if (!loaded) return
     const box = $("comments-" + item)
@@ -138,6 +152,7 @@
       loaded = true
       cards.forEach(card => setStatus(card.dataset.item, "Visible to everyone"))
       render()
+      flushPending()
     } catch (error) {
       cards.forEach(card => {
         setStatus(card.dataset.item, "Could not load shared comments")
@@ -171,28 +186,47 @@
     }
   }
 
+  async function sendShortlist(item, on) {
+    await request("/page-shortlist", { method: "POST", body: JSON.stringify({ page: PAGE, item, device, name: myName(), on }) })
+  }
+
   async function toggleShortlist(item) {
     const on = !mine.has(item)
     on ? mine.add(item) : mine.delete(item)
     saveMine()
-    const names = (picks.get(item) || []).slice()
-    if (on) names.push(myName() || "Guest")
-    else {
-      const i = names.lastIndexOf(myName() || "Guest")
-      if (i >= 0) names.splice(i, 1)
-    }
-    picks.set(item, names)
+    pending[item] = on
+    savePending()
     render()
+    const num = "#" + byItem.get(item).dataset.num
     try {
-      await request("/page-shortlist", { method: "POST", body: JSON.stringify({ page: PAGE, item, device, name: myName(), on }) })
-      toast(on ? "Added #" + byItem.get(item).dataset.num + " to your shortlist." : "Removed #" + byItem.get(item).dataset.num + " from your shortlist.")
-      load()
+      await sendShortlist(item, on)
+      delete pending[item]
+      savePending()
+      toast(on ? num + " added to your shortlist." : num + " removed from your shortlist.")
+      await load()
     } catch (error) {
-      on ? mine.delete(item) : mine.add(item)
-      saveMine()
-      toast("Shortlist not saved: " + (error.message || "please try again."))
-      load()
+      render()
+      toast(on ? num + " is on your shortlist on this phone. It could not be shared yet." : num + " is removed on this phone. Others may still see it until it syncs.")
     }
+  }
+
+  let flushing = false
+  async function flushPending() {
+    if (flushing) return
+    const items = Object.keys(pending).filter(item => byItem.has(item)).slice(0, 5)
+    if (!items.length) return
+    flushing = true
+    let changed = false
+    try {
+      for (const item of items) {
+        await sendShortlist(item, pending[item])
+        delete pending[item]
+        changed = true
+      }
+    } catch (error) { /* keep the rest for the next visit */ }
+    savePending()
+    flushing = false
+    if (changed) load()
   }
 
   function line(card) {
