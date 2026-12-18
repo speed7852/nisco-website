@@ -262,11 +262,11 @@
       return line(card) + "\nShortlisted by: " + (names.join(", ") || "nobody yet") + "\n" +
         (list.map(c => (c.author || "Guest") + " · " + when(c.created_at) + "\n" + c.comment).join("\n\n") || "No comments")
     }).join("\n\n----\n\n")
-    const blob = new Blob(["Ford Endeavour 4x4 · Tamil Nadu · Claude version\n" + PAGE_URL + "\n\n" + out], { type: "text/plain;charset=utf-8" })
+    const blob = new Blob(["Ford Endeavour 4x4 · Tamil Nadu · List 2\n" + PAGE_URL + "\n\n" + out], { type: "text/plain;charset=utf-8" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = "endeavour-claude-version-comments.txt"
+    a.download = "endeavour-list-2-comments.txt"
     document.body.appendChild(a)
     a.click()
     a.remove()
@@ -284,7 +284,7 @@
       if (!chosen.length) { toast("Tap ☆ Shortlist on a car first."); return }
       copy("My Endeavour 4x4 shortlist (" + chosen.length + ")\n\n" + chosen.map(line).join("\n\n") + "\n\nFull list and comments: " + PAGE_URL, "Your shortlist is copied. Paste it into WhatsApp.")
     } else if (b.dataset.action === "copy-list") {
-      copy("Ford Endeavour 4x4 shortlist, Tamil Nadu (Claude version)\n\n" + cards.map(line).join("\n\n") + "\n\nComments: " + PAGE_URL, "Full list copied. Paste it into WhatsApp.")
+      copy("Ford Endeavour 4x4 shortlist, Tamil Nadu (List 2)\n\n" + cards.map(line).join("\n\n") + "\n\nComments: " + PAGE_URL, "Full list copied. Paste it into WhatsApp.")
     } else if (b.dataset.action === "export") exportComments()
     else if (b.dataset.action === "print") window.print()
   })
