@@ -6,7 +6,7 @@
   // listing's CarWale id, separately from the ChatGPT version's comments.
   const API = "https://nisco-ai.speedhome7852.workers.dev"
   const PAGE = "endeavour-tn"
-  const PAGE_URL = "https://nisco-website.pages.dev/endeavour-tamil-nadu"
+  const PAGE_URL = "https://nisco-website.pages.dev/endeavour-claude/"
   const KEY_DEVICE = "nisco-device-id"
   const KEY_NAME = "nisco-name"
   const KEY_MINE = "nisco-endeavour-tn-shortlist"
