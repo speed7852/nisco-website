@@ -96,6 +96,53 @@ const GUIDED_FLOWS = [
   }
 ];
 
+// Standalone shortlist pages (comments + shortlists keyed by listing id).
+const SHORTLIST_PAGES = new Set(["endeavour-tn"]);
+const ITEM_KEY = /^[a-z0-9-]{2,40}$/;
+const DEVICE_KEY = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function pageCommentsGet(env, url, allowed) {
+  if (!env.DB) return json({ error: "Comment storage is not configured yet." }, 503, allowed);
+  const page = url.searchParams.get("page") || "";
+  if (!SHORTLIST_PAGES.has(page)) return json({ error: "A valid page is required." }, 400, allowed);
+  const comments = await env.DB.prepare("SELECT id, item, author, comment, created_at FROM page_comments WHERE page=? ORDER BY created_at ASC LIMIT 1000").bind(page).all();
+  const shortlists = await env.DB.prepare("SELECT item, name, created_at FROM page_shortlists WHERE page=? ORDER BY created_at ASC LIMIT 2000").bind(page).all();
+  return json({ comments: comments.results || [], shortlists: shortlists.results || [] }, 200, allowed);
+}
+
+async function pageWrite(request, env, pathname, allowed) {
+  if (!env.VEHICLE_COMMENT_RATE_LIMITER) return json({ error: "Comment protection is not configured yet." }, 503, allowed);
+  const { success } = await env.VEHICLE_COMMENT_RATE_LIMITER.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" });
+  if (!success) return json({ error: "Too many changes. Please wait a minute and try again." }, 429, allowed);
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) return json({ error: "Content-Type must be application/json." }, 415, allowed);
+  const parsed = await readJsonLimited(request, 3000);
+  if (parsed.error) return json({ error: parsed.error }, parsed.status, allowed);
+  const body = parsed.data || {};
+  const page = typeof body.page === "string" ? body.page : "";
+  const item = typeof body.item === "string" ? body.item : "";
+  if (!SHORTLIST_PAGES.has(page)) return json({ error: "A valid page is required." }, 400, allowed);
+  if (!ITEM_KEY.test(item)) return json({ error: "A valid listing is required." }, 400, allowed);
+  const createdAt = new Date().toISOString();
+  if (pathname === "/page-comments") {
+    const author = (typeof body.author === "string" ? body.author.trim().slice(0, 60) : "") || "Guest";
+    const comment = typeof body.comment === "string" ? body.comment.trim() : "";
+    if (!comment || comment.length > 2000) return json({ error: "Comment must be between 1 and 2000 characters." }, 400, allowed);
+    const id = crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO page_comments (id, page, item, author, comment, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, page, item, author, comment, createdAt).run();
+    return json({ success: true, comment: { id, item, author, comment, created_at: createdAt } }, 201, allowed);
+  }
+  const device = typeof body.device === "string" ? body.device : "";
+  if (!DEVICE_KEY.test(device)) return json({ error: "A valid device id is required." }, 400, allowed);
+  if (typeof body.on !== "boolean") return json({ error: "Say whether to add or remove the shortlist." }, 400, allowed);
+  const name = (typeof body.name === "string" ? body.name.trim().slice(0, 40) : "") || "Guest";
+  if (body.on) {
+    await env.DB.prepare("INSERT INTO page_shortlists (page, item, device, name, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(page, item, device) DO UPDATE SET name=excluded.name").bind(page, item, device, name, createdAt).run();
+  } else {
+    await env.DB.prepare("DELETE FROM page_shortlists WHERE page=? AND item=? AND device=?").bind(page, item, device).run();
+  }
+  return json({ success: true, item, on: body.on }, 200, allowed);
+}
+
 function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
     status,
@@ -243,6 +290,8 @@ export default {
       const rows=await env.DB.prepare("SELECT id, vehicle_id, author, comment, created_at FROM vehicle_comments WHERE vehicle_id=? ORDER BY created_at ASC LIMIT 200").bind(vehicleId).all();
       return json({comments:rows.results||[]},200,allowed);
     }
+    if(pathname==="/page-comments"&&request.method==="GET")return pageCommentsGet(env,url,allowed);
+    if(request.method==="POST"&&(pathname==="/page-comments"||pathname==="/page-shortlist")){if(!env.DB)return json({error:"Comment storage is not configured yet."},503,allowed);return pageWrite(request,env,pathname,allowed)}
     if(request.method!=="POST"||!["/chat","/enquiry","/admin/delete-lead","/vehicle-comments"].includes(pathname))return json({error:"Not found"},404,allowed);
     if(!env.DB)return json({error:"Enquiry storage is not configured yet."},503,allowed);
     if(pathname==="/admin/delete-lead"){if(!env.ADMIN_API_TOKEN)return json({error:"Administrative deletion is not configured."},503,allowed);const auth=request.headers.get("Authorization")||"";if(!auth.startsWith("Bearer ")||auth.slice(7)!==env.ADMIN_API_TOKEN)return json({error:"Unauthorized."},401,allowed);const parsed=await readJsonLimited(request,1024);if(parsed.error)return json({error:parsed.error},parsed.status,allowed);const id=typeof parsed.data?.lead_id==="string"?parsed.data.lead_id.trim():"";if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"A valid lead_id is required."},400,allowed);const deleted=await env.DB.prepare("DELETE FROM leads WHERE id=?").bind(id).run();if(deleted.meta?.changes===1)await env.DB.prepare("INSERT INTO security_audit_log (created_at,action) VALUES (?, 'admin-lead-deleted')").bind(new Date().toISOString()).run();return json({success:true,deleted:deleted.meta?.changes===1},200,allowed)}
