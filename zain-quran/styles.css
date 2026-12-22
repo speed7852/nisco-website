@@ -39,3 +39,7 @@ body,.app{background:var(--bg);color:var(--text)}
 .theme-option b,.theme-option small{display:block}.theme-option b{font-size:11px}.theme-option small{font-size:9px;color:var(--muted);margin-top:3px}
 .theme-check{margin-left:auto;color:var(--accent);font-size:13px;opacity:0}.theme-option[aria-pressed="true"] .theme-check{opacity:1}
 @media(max-width:380px){.theme-option{padding:8px;gap:7px}.theme-swatch{width:26px;height:26px}.theme-option b{font-size:10px}}
+
+/* Arabic calligraphy-inspired wordmark, without geometric diagonals */
+.mark{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#278da8;color:#fff;display:grid;place-items:center;overflow:hidden;font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-size:19px;font-weight:800;line-height:1;letter-spacing:-1.2px;box-shadow:0 3px 12px #0002;border:1px solid #ffffff26}
+.mark span{display:block;direction:rtl;white-space:nowrap;transform:scaleX(.94)}
