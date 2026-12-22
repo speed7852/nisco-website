@@ -1,11 +1,11 @@
 {
-  "name":"Zainab's Quran Journey",
-  "short_name":"Zainab Quran",
-  "description":"A personal Juz Amma learning, memorisation and recitation companion",
+  "name":"Zain Quran",
+  "short_name":"Zain Quran",
+  "description":"The Quran, Islamic topics and stories of the Prophets",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",
-  "background_color":"#fbf8ef",
-  "theme_color":"#28634f",
+  "background_color":"#091d33",
+  "theme_color":"#102b49",
   "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
