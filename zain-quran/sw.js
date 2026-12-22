@@ -1,4 +1,4 @@
-const VERSION="zain-quran-v12";
+const VERSION="zain-quran-v13";
 const PREFIX="zain-quran-v";
 const APP_PATH="/zain-quran/";
 const STATIC=["./","./index.html","./styles.css","./app.js","./stories.js","./manifest.webmanifest","./icon.svg"];
