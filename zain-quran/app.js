@@ -34,9 +34,12 @@ async function speakChapter(button){
  if(activeSpeakButton){activeSpeakButton.querySelector(".audio-icon").textContent="▶";activeSpeakButton.querySelectorAll("span")[1].textContent="Listen";}
  button.disabled=true;button.querySelectorAll("span")[1].textContent="Preparing…";
  try{
-  const response=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:item[0]+". "+item[1],voice:"Charon"})});
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"Voice service is not configured yet.");
+  const response=await fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({text:item[0]+". "+item[1],voice:"Charon"})});
+  const responseText=await response.text();
+  let data={};
+  if(responseText.trim()){try{data=JSON.parse(responseText);}catch{throw new Error("Voice service returned an invalid response (HTTP "+response.status+"). Check the Cloudflare Pages deployment and Functions logs.");}}
+  if(!response.ok)throw new Error(data.error||"Voice service request failed (HTTP "+response.status+").");
+  if(!responseText.trim())throw new Error("Voice service returned an empty response (HTTP "+response.status+"). Check that the /api/tts Pages Function is deployed.");
   if(!data.audio)throw new Error("No audio was returned.");
   const src=data.audio;
   if(src.startsWith("data:")||src.startsWith("http"))audio.src=src;
