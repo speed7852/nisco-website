@@ -24,7 +24,67 @@ function stats(){return header("YOUR JOURNEY","Reading progress","A simple view 
 function render(){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));const pages={home,quran,topics,library,stats};view.innerHTML=pages[state.tab]?.()||home()}
 async function openSurah(n,targetAyah=1){state.surah=n;state.ayah=targetAyah;state.lastSurah=n;state.lastAyah=targetAyah;save();view.innerHTML='<div class="loading">Loading Surah…</div>';try{const [ar,en]=await Promise.all([api("/surah/"+n+"/quran-uthmani"),api("/surah/"+n+"/"+state.translation)]);currentAyahs=ar.ayahs.map((a,i)=>({...a,translation:en.ayahs[i]?.text||""}));state.tab="reader";save();render();if(targetAyah>1)setTimeout(()=>$("#ayah-"+targetAyah)?.scrollIntoView({behavior:"smooth",block:"start"}),120)}catch(e){toast(e.message);state.tab="quran";render()}}
 async function resume(){await openSurah(state.lastSurah||1);if(state.lastAyah>1)setTimeout(()=>$("#ayah-"+state.lastAyah)?.scrollIntoView(),150)}
-view.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tab){nav(b.dataset.tab);return}if(b.dataset.topic){if(b.dataset.topic==="prophets"){nav("story-list")}else toast("More reading articles for this topic will be added in the next content release.");return}if(b.dataset.story!==undefined){state.story=+b.dataset.story;state.tab="story-page";save();render();window.scrollTo(0,0);return}if(b.dataset.surah){openSurah(+b.dataset.surah);return}if(b.dataset.refSurah){openSurah(+b.dataset.refSurah,+b.dataset.refAyah);return}if(b.dataset.open){const p=b.dataset.open.split(":");openSurah(+p[0]).then(()=>setTimeout(()=>$("#ayah-"+p[1])?.scrollIntoView(),150));return}if(b.dataset.bookmark){const k=state.surah+":"+b.dataset.bookmark;state.bookmarks=state.bookmarks.includes(k)?state.bookmarks.filter(x=>x!==k):[...state.bookmarks,k];save();render();return}if(b.dataset.mark){const k=state.surah+":"+b.dataset.mark;if(!state.read.includes(k))state.read.push(k);state.lastAyah=+b.dataset.mark;save();b.textContent="✓ Read";toast("Reading progress saved");return}if(b.dataset.play){const n=+b.dataset.play;audio.src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+n+".mp3";audio.play().catch(()=>toast("Audio could not be played. Please try again."));return}switch(b.dataset.action){case"resume":resume();break;case"translation":state.showTranslation=state.showTranslation===false;save();render();break;case"bookmark-current":{const k=state.surah+":"+state.lastAyah;if(!state.bookmarks.includes(k))state.bookmarks.push(k);save();toast("Verse saved to your library");break}case"reset":if(confirm("Clear all reading progress and bookmarks on this device?")){state.read=[];state.bookmarks=[];save();render()}break}}});
+view.addEventListener("click", async e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.tab) { nav(b.dataset.tab); return; }
+  if (b.dataset.topic) {
+    if (b.dataset.topic === "prophets") nav("story-list");
+    else toast("More reading articles for this topic will be added in the next content release.");
+    return;
+  }
+  if (b.dataset.story !== undefined) {
+    state.story = Number(b.dataset.story);
+    state.tab = "story-page";
+    save(); render(); window.scrollTo(0, 0); return;
+  }
+  if (b.dataset.surah) { openSurah(Number(b.dataset.surah)); return; }
+  if (b.dataset.refSurah) {
+    openSurah(Number(b.dataset.refSurah), Number(b.dataset.refAyah)); return;
+  }
+  if (b.dataset.open) {
+    const parts = b.dataset.open.split(":");
+    openSurah(Number(parts[0])).then(() => {
+      setTimeout(() => document.getElementById("ayah-" + parts[1])?.scrollIntoView(), 150);
+    });
+    return;
+  }
+  if (b.dataset.bookmark) {
+    const key = state.surah + ":" + b.dataset.bookmark;
+    state.bookmarks = state.bookmarks.includes(key)
+      ? state.bookmarks.filter(x => x !== key)
+      : [...state.bookmarks, key];
+    save(); render(); return;
+  }
+  if (b.dataset.mark) {
+    const key = state.surah + ":" + b.dataset.mark;
+    if (!state.read.includes(key)) state.read.push(key);
+    state.lastAyah = Number(b.dataset.mark);
+    save(); b.textContent = "✓ Read"; toast("Reading progress saved"); return;
+  }
+  if (b.dataset.play) {
+    const number = Number(b.dataset.play);
+    audio.src = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/" + number + ".mp3";
+    audio.play().catch(() => toast("Audio could not be played. Please try again."));
+    return;
+  }
+  switch (b.dataset.action) {
+    case "resume": resume(); break;
+    case "translation":
+      state.showTranslation = state.showTranslation === false;
+      save(); render(); break;
+    case "bookmark-current": {
+      const key = state.surah + ":" + state.lastAyah;
+      if (!state.bookmarks.includes(key)) state.bookmarks.push(key);
+      save(); toast("Verse saved to your library"); break;
+    }
+    case "reset":
+      if (confirm("Clear all reading progress and bookmarks on this device?")) {
+        state.read = []; state.bookmarks = []; save(); render();
+      }
+      break;
+  }
+});
 view.addEventListener("input",e=>{if(e.target.id==="surahSearch")$("#surahList").innerHTML=quranList(e.target.value)});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.tab)));
 function renderPage(){if(state.tab==="story-list"){view.innerHTML=storyList();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="topics"));return}if(state.tab==="story-page"){view.innerHTML=storyPage(state.story||0);document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="topics"));return}const pages={home,quran,topics,library,stats,reader};document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab||(["story-list","story-page"].includes(state.tab)&&b.dataset.tab==="topics")));view.innerHTML=pages[state.tab]?.()||home()}
