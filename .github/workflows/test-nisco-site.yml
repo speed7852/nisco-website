@@ -10,6 +10,7 @@ on:
       - "tests/site.test.js"
       - "tests/zain-quran.test.js"
       - "zain-quran/**"
+      - "fir-motherhood/**"
       - "_headers"
       - "nisco-ai/**"
       - ".github/workflows/test-nisco-site.yml"
@@ -42,4 +43,7 @@ jobs:
           node --check nisco-ai/src/index.js
           node --check zain-quran/app.js
           node --check zain-quran/sw.js
+          node --check fir-motherhood/app.js
+          node --check fir-motherhood/sw.js
+          node -e "JSON.parse(require(\"node:fs\").readFileSync(\"fir-motherhood/manifest.webmanifest\", \"utf8\"))"
           node --test tests/site.test.js tests/zain-quran.test.js nisco-ai/src/index.test.js
