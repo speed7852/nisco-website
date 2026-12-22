@@ -5,7 +5,7 @@ export async function onRequestPost({ request, env }) {
     const body = await request.json();
     const text = typeof body.text === "string" ? body.text.trim() : "";
     if (!text || text.length > 10000) return new Response(JSON.stringify({ error: "Chapter text must contain between 1 and 10,000 characters." }), { status: 400, headers });
-    const result = await env.AI.run("@cf/google/gemini-3.8-flash-lite-tts", { text, voice: "Charon" });
+    const result = await env.AI.run("google/gemini-3.8-flash-lite-tts", { text, voice: "Charon" });
     const audio = result?.audio;
     if (typeof audio !== "string" || !audio) return new Response(JSON.stringify({ error: "The voice service did not return audio." }), { status: 502, headers });
     return new Response(JSON.stringify({ audio }), { status: 200, headers });
