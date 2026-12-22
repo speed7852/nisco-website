@@ -30,5 +30,5 @@ function renderPage(){if(state.tab==="story-list"){view.innerHTML=storyList();do
 render=renderPage;
 let promptEvent=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;$("#installBtn").classList.remove("hidden")});$("#installBtn").addEventListener("click",async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
-async function load(){try{surahs=await api("/surah");render()}catch(e){view.innerHTML='<section class="empty"><h2>Connect to the internet</h2><p>Quran text is loaded from a Quran data service. Please reconnect and try again.</p><button class="primary" onclick="location.reload()">Try again</button></section>'}}
+async function load(){try{surahs=await api("/surah");if(state.tab==="reader"){await openSurah(state.surah);return}render()}catch(e){view.innerHTML='<section class="empty"><h2>Connect to the internet</h2><p>Quran text is loaded from a Quran data service. Please reconnect and try again.</p><button class="primary" onclick="location.reload()">Try again</button></section>'}}
 load();
