@@ -12,7 +12,16 @@
 </head>
 <body>
 <div class="app">
-<header class="top"><a class="brand" href="#home"><span class="mark">۞</span><span><b>Zain Quran</b><small>القرآن الكريم · Read · Reflect · Learn</small></span></a><button id="installBtn" class="quiet hidden">Install app</button></header>
+<header class="top"><a class="brand" href="#home"><span class="mark">۞</span><span><b>Zain Quran</b><small>القرآن الكريم · Read · Reflect · Learn</small></span></a><div class="top-actions"><button id="themeToggle" class="theme-toggle" aria-expanded="false" aria-controls="themePanel">◐ <span>Theme</span></button><button id="installBtn" class="quiet hidden">Install app</button></div></header>
+<section id="themePanel" class="theme-panel" aria-label="Choose appearance" hidden>
+  <div class="theme-panel-head"><div><span class="eyebrow">PERSONALISE YOUR READING</span><b>Choose your theme</b></div><button id="themeClose" class="theme-close" aria-label="Close themes">×</button></div>
+  <div class="theme-options">
+    <button class="theme-option" data-theme-choice="midnight"><span class="theme-swatch swatch-midnight"></span><span><b>Midnight</b><small>Sapphire blue</small></span><span class="theme-check">✓</span></button>
+    <button class="theme-option" data-theme-choice="emerald"><span class="theme-swatch swatch-emerald"></span><span><b>Emerald</b><small>Garden green</small></span><span class="theme-check">✓</span></button>
+    <button class="theme-option" data-theme-choice="amethyst"><span class="theme-swatch swatch-amethyst"></span><span><b>Amethyst</b><small>Royal violet</small></span><span class="theme-check">✓</span></button>
+    <button class="theme-option" data-theme-choice="sand"><span class="theme-swatch swatch-sand"></span><span><b>Sand</b><small>Warm ivory</small></span><span class="theme-check">✓</span></button>
+  </div>
+</section>
 <main id="view" aria-live="polite"><div class="loading">Opening Zain Quran…</div></main>
 <nav class="nav" aria-label="Main navigation"><button data-tab="home" class="active"><span>⌂</span>Home</button><button data-tab="quran"><span>۞</span>Quran</button><button data-tab="topics"><span>✧</span>Topics</button><button data-tab="library"><span>▤</span>Library</button><button data-tab="stats"><span>▥</span>Progress</button></nav>
 <div id="toast" class="toast" role="status"></div><audio id="audio" preload="none"></audio>
