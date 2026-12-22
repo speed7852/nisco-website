@@ -1,7 +1,7 @@
-const VERSION="zainab-quran-v7";
+const VERSION="zain-quran-v8";
 const PREFIX="zainab-quran-v";
 const APP_PATH="/zain-quran/";
-const STATIC=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
+const STATIC=["./","./index.html","./styles.css","./app.js","./stories.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
  const keys=await caches.keys();
