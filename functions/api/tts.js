@@ -1,3 +1,10 @@
+export async function onRequestGet() {
+  return new Response(JSON.stringify({ ok: true, service: "Zain Quran chapter narration", voice: "Charon" }), {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+}
+
 export async function onRequestPost({ request, env }) {
   const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
   if (!env.AI) return new Response(JSON.stringify({ error: "The Charon voice service is not enabled yet. Configure the Workers AI binding named AI in Cloudflare Pages." }), { status: 503, headers });
