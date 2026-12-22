@@ -2,3 +2,40 @@
 .story-chapters{display:grid;gap:14px;margin:20px 0}.story-chapter{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(20,52,82,.52)}.story-chapter h2{font-size:19px;line-height:1.35;margin:8px 0 14px;color:var(--text)}.story-chapter p{font-size:14px;line-height:1.9;color:var(--text);margin:0 0 14px}.story-chapter p:last-child{margin-bottom:0}.chapter-number{font-size:9px;letter-spacing:1.6px;font-weight:800;color:var(--cyan)}.source-box{border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;background:rgba(8,27,47,.55)}.source-list{display:grid;gap:8px;margin-top:12px}.source-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--text);background:rgba(20,52,82,.55)}.source-list a b,.source-list a small{display:block}.source-list a b{font-size:11px}.source-list a small{font-size:10px;color:var(--muted);margin-top:4px}.source-list a>span:last-child{color:var(--cyan)}
 
 .chapter-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.chapter-audio{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(111,203,224,.32);border-radius:999px;background:rgba(42,111,145,.25);color:var(--cyan);font-size:10px;font-weight:800}.chapter-audio small{font-size:9px;color:var(--muted);font-weight:500}.chapter-audio:disabled{opacity:.65}.chapter-audio .audio-icon{font-size:11px}
+
+/* Premium reading themes */
+:root{--accent:#79cce9;--accent-strong:#b3e6f5;--accent-ink:#09243a;--gold:#e8d19a;--bg:#091d33;--panel:#102b49;--panel2:#153655;--line:#294967;--text:#f0f6fc;--muted:#a9bfd2;--nav:#0d2742;--hero-a:#174365;--hero-b:#102b49;--button:#79cce9;--button-text:#09243a;--soft:#1b3b59;--soft-text:#e2eff8;color-scheme:dark}
+:root[data-theme="emerald"]{--bg:#0b211e;--panel:#12352f;--panel2:#19473e;--line:#2b5d51;--text:#eff8f2;--muted:#b0c9bd;--nav:#102c27;--accent:#83d2b0;--accent-strong:#b8ebd2;--accent-ink:#09271e;--gold:#e4d09a;--hero-a:#1a5144;--hero-b:#12352f;--button:#83d2b0;--button-text:#09271e;--soft:#1b493e;--soft-text:#e2f3eb}
+:root[data-theme="amethyst"]{--bg:#1b172b;--panel:#2a2340;--panel2:#382d52;--line:#51436e;--text:#f5f0fc;--muted:#c2b6d4;--nav:#241d37;--accent:#c4a5ee;--accent-strong:#e0cff8;--accent-ink:#241633;--gold:#f0d39b;--hero-a:#49365f;--hero-b:#2a2340;--button:#c4a5ee;--button-text:#241633;--soft:#403353;--soft-text:#f0e8fb}
+:root[data-theme="sand"]{--bg:#f4efe5;--panel:#fffaf1;--panel2:#eee4d3;--line:#ded2bd;--text:#30291f;--muted:#766b5b;--nav:#e9dfce;--accent:#8a6941;--accent-strong:#6d512f;--accent-ink:#fffaf1;--gold:#9a7441;--hero-a:#e8dbc5;--hero-b:#f8f1e5;--button:#8a6941;--button-text:#fffaf1;--soft:#e9dfcf;--soft-text:#493b2b;color-scheme:light}
+body,.app{background:var(--bg);color:var(--text)}
+.top{border-color:var(--line)}.mark{background:var(--panel2);color:var(--gold)}
+.hero{background:linear-gradient(130deg,var(--hero-a),var(--hero-b) 72%,var(--panel2))}
+.primary{background:var(--button);color:var(--button-text)}.soft-button{background:var(--soft);color:var(--soft-text)}
+.last-read,.quote-card,.stat-card,.tile,.topic-card,.surah-row,.story-row,.ayah-card,.story-article{background:var(--panel);border-color:var(--line);color:var(--text)}
+.nav{background:var(--nav);border-color:var(--line)}.nav button.active,.quiet,.back-link{color:var(--accent)}.nav button{color:var(--muted)}
+.surah-no,.story-number{background:var(--panel2);color:var(--gold)}.surah-ar,.quote-card span{color:var(--gold)}
+.story-chapter{background:var(--panel);border-color:var(--line)}.story-chapter h2,.story-chapter p{color:var(--text)}
+.source-box,.reference-box,.lesson-box{background:var(--panel);border-color:var(--line)}
+.source-list a,.reference-link{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.translation{color:var(--muted);border-color:var(--line)}.search{background:var(--panel);border-color:var(--line);color:var(--text)}
+.topic-feature{background:var(--panel);border-color:var(--line);color:var(--text)}
+.chapter-audio{background:var(--panel2);border-color:var(--line);color:var(--accent)}
+.toast{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);padding:8px 11px;font-size:11px;font-weight:750}
+.theme-panel{position:relative;z-index:12;margin:12px 0 4px;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 16px 38px #0002}
+.theme-panel[hidden]{display:none}.theme-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.theme-panel-head b,.theme-panel-head .eyebrow{display:block}.theme-panel-head b{font-size:14px;margin-top:4px}
+.theme-close{border:0;background:var(--panel2);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:19px}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.theme-option{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);text-align:left}
+.theme-option[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.theme-swatch{width:31px;height:31px;border-radius:10px;flex-shrink:0;border:1px solid #ffffff33}
+.swatch-midnight{background:linear-gradient(135deg,#0b2038 50%,#79cce9 50%)}
+.swatch-emerald{background:linear-gradient(135deg,#0b211e 50%,#83d2b0 50%)}
+.swatch-amethyst{background:linear-gradient(135deg,#1b172b 50%,#c4a5ee 50%)}
+.swatch-sand{background:linear-gradient(135deg,#f4efe5 50%,#8a6941 50%)}
+.theme-option b,.theme-option small{display:block}.theme-option b{font-size:11px}.theme-option small{font-size:9px;color:var(--muted);margin-top:3px}
+.theme-check{margin-left:auto;color:var(--accent);font-size:13px;opacity:0}.theme-option[aria-pressed="true"] .theme-check{opacity:1}
+@media(max-width:380px){.theme-option{padding:8px;gap:7px}.theme-swatch{width:26px;height:26px}.theme-option b{font-size:10px}}
