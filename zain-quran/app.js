@@ -1,6 +1,25 @@
 const API="https://api.alquran.cloud/v1";
 const $=s=>document.querySelector(s),view=$("#view"),audio=$("#audio");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const allowedThemes=["midnight","emerald","amethyst","sand"];
+function applyTheme(name){
+ const theme=allowedThemes.includes(name)?name:"midnight";
+ document.documentElement.dataset.theme=theme;
+ try{localStorage.setItem("zain-quran-theme",theme)}catch{}
+ document.querySelectorAll("[data-theme-choice]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.themeChoice===theme)));
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=theme==="sand"?"#f4efe5":theme==="emerald"?"#0b211e":theme==="amethyst"?"#1b172b":"#091d33";
+}
+function initThemes(){
+ let saved="midnight";try{saved=localStorage.getItem("zain-quran-theme")||"midnight"}catch{}
+ applyTheme(saved);
+ const panel=$("#themePanel"),toggle=$("#themeToggle");
+ toggle?.addEventListener("click",()=>{panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden))});
+ $("#themeClose")?.addEventListener("click",()=>{panel.hidden=true;toggle.setAttribute("aria-expanded","false")});
+ panel?.addEventListener("click",e=>{const choice=e.target.closest("[data-theme-choice]");if(!choice)return;applyTheme(choice.dataset.themeChoice);toast(choice.dataset.themeChoice[0].toUpperCase()+choice.dataset.themeChoice.slice(1)+" theme applied");});
+}
+
 const defaults={tab:"home",surah:1,ayah:1,lastSurah:1,lastAyah:1,bookmarks:[],read:[],translation:"en.sahih"};
 let state={...defaults};
 try{state={...defaults,...JSON.parse(localStorage.getItem("zain-quran-v1")||"{}")}}catch{}
@@ -116,6 +135,7 @@ view.addEventListener("input",e=>{if(e.target.id==="surahSearch")$("#surahList")
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.tab)));
 function renderPage(){if(state.tab==="story-list"){view.innerHTML=storyList();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="topics"));return}if(state.tab==="story-page"){view.innerHTML=storyPage(state.story||0);document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="topics"));return}const pages={home,quran,topics,library,stats,reader};document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab||(["story-list","story-page"].includes(state.tab)&&b.dataset.tab==="topics")));view.innerHTML=pages[state.tab]?.()||home()}
 render=renderPage;
+initThemes();
 let promptEvent=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;$("#installBtn").classList.remove("hidden")});$("#installBtn").addEventListener("click",async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 async function load(){try{surahs=await api("/surah");if(state.tab==="reader"){await openSurah(state.surah);return}render()}catch(e){view.innerHTML='<section class="empty"><h2>Connect to the internet</h2><p>Quran text is loaded from a Quran data service. Please reconnect and try again.</p><button class="primary" onclick="location.reload()">Try again</button></section>'}}
