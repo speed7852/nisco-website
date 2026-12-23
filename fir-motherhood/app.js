@@ -18,21 +18,32 @@ function update(){
  byId("progress").style.width=Math.max(0,Math.min(100,days/280*100))+"%";
  byId("quick-stats").innerHTML='<button data-page="growth"><b>Week '+pregnancyWeek()+'</b><small>Pregnancy stage</small></button><button data-page="records"><b>'+((data.visits||[]).filter(v=>v.date>=today.toISOString().slice(0,10)).length)+'</b><small>Upcoming visits</small></button><button data-page="health"><b>'+((data.health||[]).length)+'</b><small>Health entries</small></button>';
 }
-byId("setup-form").addEventListener("submit",e=>{
- e.preventDefault();
- const field=byId("lmp"),value=field.value,error=byId("setup-error");
+function startJourney(){
+ const field=byId("lmp"),value=field.value,status=byId("app-status");
+ status.classList.add("hidden");status.textContent="";
  if(!value){field.reportValidity();return}
- const [yy,mm,dd]=value.split("-").map(Number),picked=new Date(yy,mm-1,dd);picked.setHours(0,0,0,0);
- if(Number.isNaN(picked.getTime())||picked>today){error.textContent="Please choose a valid date that is today or earlier.";error.classList.remove("hidden");return}
- if(daysPregnantFor(value)>300){error.textContent="Please check the date. It is more than 300 days ago.";error.classList.remove("hidden");return}
+ const parts=value.split("-").map(Number);
+ if(parts.length!==3||parts.some(n=>!Number.isFinite(n))){status.textContent="Please select a valid date.";status.classList.remove("hidden");return}
+ const picked=new Date(parts[0],parts[1]-1,parts[2]);picked.setHours(0,0,0,0);
+ if(picked.getFullYear()!==parts[0]||picked.getMonth()!==parts[1]-1||picked.getDate()!==parts[2]){status.textContent="Please select a valid calendar date.";status.classList.remove("hidden");return}
+ if(picked>today){status.textContent="The last period date cannot be in the future.";status.classList.remove("hidden");return}
+ const elapsed=Math.floor((today-picked)/86400000);
+ if(elapsed>300){status.textContent="Please check the date. It is more than 300 days ago.";status.classList.remove("hidden");return}
  data.lmp=value;
- const stored=save();
- update();
- error.textContent=stored?"Your pregnancy dashboard is ready.":"Your dashboard is ready, but this browser could not save your date. Keep this page open.";
- error.classList.remove("hidden");
- scrollTo({top:0,behavior:"smooth"});
-});
-function daysPregnantFor(value){const [yy,mm,dd]=value.split("-").map(Number);const dt=new Date(yy,mm-1,dd);dt.setHours(0,0,0,0);return Math.floor((today-dt)/86400000)}
+ try{localStorage.setItem(KEY,JSON.stringify(data))}catch(err){console.warn("FIR storage unavailable",err)}
+ try{
+  update();
+  status.textContent="Your pregnancy dashboard is ready.";
+  status.classList.remove("hidden");
+  scrollTo({top:0,behavior:"smooth"});
+ }catch(err){
+  console.error("FIR dashboard error",err);
+  status.textContent="The date was selected, but the dashboard could not load. Please refresh this page. If it continues, send us this message.";
+  status.classList.remove("hidden");
+ }
+}
+byId("begin-journey").addEventListener("click",startJourney);
+byId("setup-form").addEventListener("submit",e=>{e.preventDefault();startJourney()});
 if(data.lmp)byId("lmp").value=data.lmp;
 update();
 byId("settings").onclick=()=>{byId("lmp-edit").value=data.lmp||"";byId("settings-dialog").showModal()};
@@ -99,4 +110,4 @@ function section(name){
 function checklist(key,items){const selected=data[key]||[];const box='<div class="checklist">'+items.map((x,i)=>'<label class="check-row"><input type="checkbox" data-list="'+key+'" data-index="'+i+'" '+(selected.includes(i)?"checked":"")+'><span>'+x+'</span></label>').join("")+'</div>';return box}
 document.addEventListener("change",e=>{const el=e.target;if(el.matches("[data-list]")){const key=el.dataset.list,i=Number(el.dataset.index),set=new Set(data[key]||[]);el.checked?set.add(i):set.delete(i);data[key]=[...set];save()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b)return;if(b.dataset.page==="home"){byId("detail").classList.add("hidden");byId("dashboard").classList.remove("hidden");byId("welcome").classList.remove("hidden");document.querySelector("nav").classList.remove("nav-hidden");scrollTo({top:0,behavior:"smooth"})}else section(b.dataset.page)});
-if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(err=>console.warn("FIR service worker update unavailable",err)));

@@ -10,6 +10,7 @@ on:
       - "tests/site.test.js"
       - "tests/zain-quran.test.js"
       - "tests/fir-motherhood.test.js"
+      - "tests/fir-motherhood.test.js"
       - "zain-quran/**"
       - "fir-motherhood/**"
       - "_headers"
