@@ -2,7 +2,7 @@ const KEY="fir-motherhood-v1";
 const byId=id=>document.getElementById(id);
 const today=new Date();today.setHours(0,0,0,0);
 let data={};try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch{}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(err){console.warn("FIR local save unavailable",err);return false}};
 const fmt=d=>new Date(d).toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const daysPregnant=()=>{if(!data.lmp)return 0;const [y,m,d]=data.lmp.split("-").map(Number);return Math.floor((today-new Date(y,m-1,d))/86400000)};
@@ -18,7 +18,21 @@ function update(){
  byId("progress").style.width=Math.max(0,Math.min(100,days/280*100))+"%";
  byId("quick-stats").innerHTML='<button data-page="growth"><b>Week '+pregnancyWeek()+'</b><small>Pregnancy stage</small></button><button data-page="records"><b>'+((data.visits||[]).filter(v=>v.date>=today.toISOString().slice(0,10)).length)+'</b><small>Upcoming visits</small></button><button data-page="health"><b>'+((data.health||[]).length)+'</b><small>Health entries</small></button>';
 }
-byId("setup-form").addEventListener("submit",e=>{e.preventDefault();data.lmp=byId("lmp").value;save();update()});
+byId("setup-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const field=byId("lmp"),value=field.value,error=byId("setup-error");
+ if(!value){field.reportValidity();return}
+ const [yy,mm,dd]=value.split("-").map(Number),picked=new Date(yy,mm-1,dd);picked.setHours(0,0,0,0);
+ if(Number.isNaN(picked.getTime())||picked>today){error.textContent="Please choose a valid date that is today or earlier.";error.classList.remove("hidden");return}
+ if(daysPregnantFor(value)>300){error.textContent="Please check the date. It is more than 300 days ago.";error.classList.remove("hidden");return}
+ data.lmp=value;
+ const stored=save();
+ update();
+ error.textContent=stored?"Your pregnancy dashboard is ready.":"Your dashboard is ready, but this browser could not save your date. Keep this page open.";
+ error.classList.remove("hidden");
+ scrollTo({top:0,behavior:"smooth"});
+});
+function daysPregnantFor(value){const [yy,mm,dd]=value.split("-").map(Number);const dt=new Date(yy,mm-1,dd);dt.setHours(0,0,0,0);return Math.floor((today-dt)/86400000)}
 if(data.lmp)byId("lmp").value=data.lmp;
 update();
 byId("settings").onclick=()=>{byId("lmp-edit").value=data.lmp||"";byId("settings-dialog").showModal()};
